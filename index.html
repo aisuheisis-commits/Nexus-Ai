@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexus AI — Student Learning App</title>
+  <title>Nexus AI</title>
   <style>
     :root { --bg:#0b1120; --c:#1e293b; --a:#38bdf8; --t:#f8fafc; --m:#94a3b8; --ok:#22c55e; --g:#fbbf24; --b:#334155; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:sans-serif; }
     body { background:var(--bg); color:var(--t); padding:14px; line-height:1.45; }
-    .w { max-width:780px; margin:0 auto; }
+    .w { max-width:760px; margin:0 auto; }
     header { display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--b); margin-bottom:12px; }
-    .logo { font-size:1.35rem; font-weight:800; color:var(--a); }
     .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
     .sc { background:var(--c); border:1px solid var(--b); border-radius:10px; padding:8px; text-align:center; }
     .sn { font-size:1.2rem; font-weight:800; color:var(--a); }
@@ -18,9 +17,12 @@
     .prog { background:var(--c); border:1px solid var(--b); border-radius:10px; padding:8px 12px; margin-bottom:12px; }
     .pb { height:8px; background:var(--bg); border-radius:6px; overflow:hidden; margin-top:4px; }
     .pf { height:100%; width:69%; background:var(--ok); }
+    input[name="t"] { display:none; }
     .nav { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
-    .nb { background:var(--c); color:var(--m); border:1px solid var(--b); padding:9px 4px; border-radius:9px; font-weight:700; font-size:0.76rem; cursor:pointer; }
-    .nb.on { background:var(--a); color:#0b1120; border-color:var(--a); }
+    .nb { background:var(--c); color:var(--m); border:1px solid var(--b); padding:9px 4px; border-radius:9px; font-weight:700; font-size:0.75rem; text-align:center; cursor:pointer; display:block; }
+    #r1:checked ~ .nav label[for="r1"], #r2:checked ~ .nav label[for="r2"], #r3:checked ~ .nav label[for="r3"], #r4:checked ~ .nav label[for="r4"] { background:var(--a); color:#0b1120; border-color:var(--a); }
+    .view { display:none; }
+    #r1:checked ~ #v1, #r2:checked ~ #v2, #r3:checked ~ #v3, #r4:checked ~ #v4 { display:block; }
     .card { background:var(--c); border:1px solid var(--b); border-radius:11px; padding:12px; margin-bottom:10px; }
     .tag { font-size:0.68rem; color:var(--a); font-weight:700; text-transform:uppercase; }
     .st { font-size:0.84rem; color:var(--m); margin-top:4px; }
@@ -30,38 +32,31 @@
     .ri.tch .rm { color:var(--g); }
     .lk { background:rgba(56,189,248,0.12); color:var(--t); border:1px solid var(--b); padding:5px 8px; border-radius:7px; font-size:0.76rem; cursor:pointer; height:fit-content; }
     .row { display:flex; gap:6px; margin-bottom:10px; }
-    input { flex:1; min-width:50px; background:var(--bg); border:1px solid var(--b); color:var(--t); padding:8px; border-radius:7px; }
+    .inp { flex:1; min-width:50px; background:var(--bg); border:1px solid var(--b); color:var(--t); padding:8px; border-radius:7px; }
     .btn { background:var(--a); color:#0b1120; border:none; padding:8px 14px; border-radius:7px; font-weight:700; cursor:pointer; }
     .qo { display:block; width:100%; text-align:left; background:var(--bg); color:var(--t); border:1px solid var(--b); padding:9px; border-radius:7px; margin-top:6px; cursor:pointer; }
-    .hide { display:none; }
   </style>
+  <script>
+    function lk(b){ var n=parseInt(b.innerText.replace(/\D/g,''))||1; b.innerText='❤️ '+(n+1); b.style.borderColor='#f43f5e'; }
+    function addRv(){ var v=document.getElementById('rvIn').value.trim(); if(!v)return; var d=document.createElement('div'); d.className='ri'; d.innerHTML='<div><div class="rm">New Student Comment</div>"'+v+'"</div><button class="lk" onclick="lk(this)">❤️ 1</button>'; document.getElementById('rvL').prepend(d); document.getElementById('rvIn').value=''; var c=document.getElementById('rcnt'); c.innerText=(+c.innerText+1); }
+    function slv(){ var a=+document.getElementById('qa').value,b=+document.getElementById('qb').value,c=+document.getElementById('qc').value,D=b*b-4*a*c; document.getElementById('qout').innerText=D>=0?'D = '+D+' | x₁ = '+((-b+Math.sqrt(D))/(2*a)).toFixed(2)+', x₂ = '+((-b-Math.sqrt(D))/(2*a)).toFixed(2):'D = '+D+' (No real roots)'; }
+    function slvP(){ var f=+document.getElementById('pf').value,m=+document.getElementById('pm').value||1; document.getElementById('pout').innerText='F = '+f+' N, m = '+m+' kg → a = '+(f/m).toFixed(2)+' m/s²'; }
+    var qs=[['Where is ~34 ATP produced?','Glycolysis','Electron Transport Chain','Krebs Cycle',1],['range(3) in Python outputs:','1, 2, 3','0, 1, 2','0, 1, 2, 3',1],['F=20 N, m=4 kg → a = ?','5 m/s²','80 m/s²','16 m/s²',0]], qi=0, sc=0, tm=60, iv=null;
+    function goSp(){ sc=0; tm=60; qi=0; document.getElementById('spb').style.display='block'; ld(); if(iv)clearInterval(iv); iv=setInterval(function(){ tm--; document.getElementById('spt').innerText='⏱ '+tm+'s | Score: '+sc; if(tm<=0)clearInterval(iv); },1000); }
+    function ld(){ var x=qs[qi%3]; document.getElementById('spq').innerText=x; for(var i=0;i<3;i++) document.getElementById('o'+i).innerText=x[i+1]; }
+    function chk(i){ if(i===qs[qi%3]) sc++; qi++; document.getElementById('spt').innerText='⏱ '+tm+'s | Score: '+sc; ld(); }
+  </script>
 </head>
 <body>
 <div class="w">
-  <header>
-    <div class="logo">Nexus AI <span style="font-size:0.75rem;color:var(--m);font-weight:400;">Astana Student App</span></div>
-    <span style="font-size:0.75rem;color:var(--ok);font-weight:700;">● Live EN</span>
-  </header>
+  <header><div style="font-size:1.35rem;font-weight:800;color:var(--a);">Nexus AI <span style="font-size:0.75rem;color:var(--m);font-weight:400;">Astana Student App</span></div><span style="font-size:0.75rem;color:var(--ok);font-weight:700;">● Live EN</span></header>
+  <div class="stats"><div class="sc"><div class="sn">5–15</div><div class="sl">Visitors</div></div><div class="sc"><div class="sn">5</div><div class="sl">Subjects</div></div><div class="sc"><div class="sn" id="rcnt">10</div><div class="sl">Reviews</div></div></div>
+  <div class="prog"><div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:600;"><span>Platform Readiness & Mastery</span><span style="color:var(--ok);">69 / 100%</span></div><div class="pb"><div class="pf"></div></div></div>
 
-  <div class="stats">
-    <div class="sc"><div class="sn">5–15</div><div class="sl">Visitors</div></div>
-    <div class="sc"><div class="sn">5</div><div class="sl">Subjects</div></div>
-    <div class="sc"><div class="sn" id="rcnt">10</div><div class="sl">Reviews</div></div>
-  </div>
+  <input type="radio" name="t" id="r1" checked><input type="radio" name="t" id="r2"><input type="radio" name="t" id="r3"><input type="radio" name="t" id="r4">
+  <div class="nav"><label class="nb" for="r1">1. Flows</label><label class="nb" for="r2">2. Solver</label><label class="nb" for="r3">3. 60s Sprint</label><label class="nb" for="r4">4. Reviews (10)</label></div>
 
-  <div class="prog">
-    <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:600;"><span>Platform Readiness & Mastery</span><span style="color:var(--ok);">69 / 100%</span></div>
-    <div class="pb"><div class="pf"></div></div>
-  </div>
-
-  <div class="nav">
-    <button class="nb on" id="b0" onclick="tab(0)">1. Flows</button>
-    <button class="nb" id="b1" onclick="tab(1)">2. Solver</button>
-    <button class="nb" id="b2" onclick="tab(2)">3. 60s Sprint</button>
-    <button class="nb" id="b3" onclick="tab(3)">4. Reviews (10)</button>
-  </div>
-
-  <div id="v0">
+  <div class="view" id="v1">
     <div class="card"><div class="tag">Mathematics • Algebra</div><h4>Quadratic Functions (ax² + bx + c = 0)</h4><p class="st">1) Discriminant D = b² - 4ac (D&gt;0: 2 roots, D=0: 1 root, D&lt;0: none).<br>2) Vertex: x = -b / (2a). Opens upward if a&gt;0, downward if a&lt;0.</p></div>
     <div class="card"><div class="tag">Biology • Cellular Respiration</div><h4>ATP Energy Synthesis (3 Stages)</h4><p class="st">1) Glycolysis (cytoplasm): 2 ATP + 2 NADH without O2.<br>2) Krebs Cycle (matrix): 2 ATP + 6 NADH + 2 FADH2.<br>3) Electron Transport Chain (cristae): O2 → H2O, yields ~34 ATP!</p></div>
     <div class="card"><div class="tag">Computer Science • Python</div><h4>Loops (for / while) & Conditionals</h4><p class="st">1) for: iterates over sequences & range(n). 2) while: runs until condition is met.<br>3) break exits loop immediately; continue skips to next iteration.</p></div>
@@ -69,48 +64,17 @@
     <div class="card"><div class="tag">Physics • Classical Mechanics</div><h4>Newton's Laws of Motion (F = m · a)</h4><p class="st">1) Inertia: constant velocity when net force = 0. 2) Acceleration a = F / m.<br>3) Action & reaction forces always act on TWO DIFFERENT objects.</p></div>
   </div>
 
-  <div id="v1" class="hide">
-    <div class="card">
-      <h4>Quadratic Step-by-Step Solver: ax² + bx + c = 0</h4>
-      <div class="row" style="margin-top:8px;"><input type="number" id="qa" value="1" /><input type="number" id="qb" value="-5" /><input type="number" id="qc" value="6" /><button class="btn" onclick="slv()">Solve</button></div>
-      <div id="qout" style="margin-top:8px;font-size:0.86rem;color:var(--ok);">D = 1 | Vertex X = 2.5 | Roots: x₁ = 3, x₂ = 2</div>
-    </div>
-    <div class="card">
-      <h4>Physics 2nd Law Calculator (a = F / m)</h4>
-      <div class="row" style="margin-top:8px;"><input type="number" id="pf" value="20" /><input type="number" id="pm" value="4" /><button class="btn" onclick="slvP()">Calc</button></div>
-      <div id="pout" style="margin-top:8px;font-size:0.86rem;color:var(--ok);">Force F = 20 N, Mass m = 4 kg → Acceleration a = 5.00 m/s²</div>
-    </div>
+  <div class="view" id="v2">
+    <div class="card"><h4>Quadratic Step-by-Step Solver: ax² + bx + c = 0</h4><div class="row" style="margin-top:8px;"><input class="inp" type="number" id="qa" value="1" /><input class="inp" type="number" id="qb" value="-5" /><input class="inp" type="number" id="qc" value="6" /><button class="btn" onclick="slv()">Solve</button></div><div id="qout" style="margin-top:8px;font-size:0.86rem;color:var(--ok);">D = 1 | Vertex X = 2.5 | Roots: x₁ = 3, x₂ = 2</div></div>
+    <div class="card"><h4>Physics 2nd Law Calculator (a = F / m)</h4><div class="row" style="margin-top:8px;"><input class="inp" type="number" id="pf" value="20" /><input class="inp" type="number" id="pm" value="4" /><button class="btn" onclick="slvP()">Calc</button></div><div id="pout" style="margin-top:8px;font-size:0.86rem;color:var(--ok);">Force F = 20 N, Mass m = 4 kg → Acceleration a = 5.00 m/s²</div></div>
   </div>
 
-  <div id="v2" class="hide">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;"><strong>60-Second STEM & English Sprint</strong><span id="spt" style="color:var(--a);font-weight:700;">⏱ 60s | Score: 0</span></div>
-      <button class="btn" style="width:100%;margin-top:8px;" onclick="goSp()">Start Challenge</button>
-      <div id="spb" class="hide" style="margin-top:10px;">
-        <p id="spq" style="font-weight:700;"></p>
-        <button class="qo" id="o0" onclick="chk(0)"></button>
-        <button class="qo" id="o1" onclick="chk(1)"></button>
-        <button class="qo" id="o2" onclick="chk(2)"></button>
-      </div>
-    </div>
+  <div class="view" id="v3">
+    <div class="card"><div style="display:flex;justify-content:space-between;"><strong>60-Second STEM & English Sprint</strong><span id="spt" style="color:var(--a);font-weight:700;">⏱ 60s | Score: 0</span></div><button class="btn" style="width:100%;margin-top:8px;" onclick="goSp()">Start Challenge</button><div id="spb" style="display:none;margin-top:10px;"><p id="spq" style="font-weight:700;"></p><button class="qo" id="o0" onclick="chk(0)"></button><button class="qo" id="o1" onclick="chk(1)"></button><button class="qo" id="o2" onclick="chk(2)"></button></div></div>
   </div>
 
-  <div id="v3" class="hide">
-    <div class="row"><input id="rvIn" placeholder="Write a comment or feedback..." /><button class="btn" onclick="addRv()">Post</button></div>
+  <div class="view" id="v4">
+    <div class="row"><input class="inp" id="rvIn" placeholder="Write a comment or feedback..." /><button class="btn" onclick="addRv()">Post</button></div>
     <div id="rvL">
       <div class="ri tch"><div><div class="rm">★ CS Teacher • Mukasan</div>"Fast, lightweight, and genuinely useful for practicing algorithmic logic on any smartphone."</div><button class="lk" onclick="lk(this)">❤️ 9</button></div>
-      <div class="ri tch"><div><div class="rm">★ Biology Teacher • Zauresh</div>"Breaking Cellular Respiration into 3 visual steps helps students grasp concepts before exams."</div><button class="lk" onclick="lk(this)">❤️ 8</button></div>
-      <div class="ri tch"><div><div class="rm">★ English Teacher • Aigul</div>"Clear Conditionals flowcharts help students apply grammar rules accurately in writing."</div><button class="lk" onclick="lk(this)">❤️ 7</button></div>
-      <div class="ri"><div><div class="rm">Classmate • Arman</div>"The step-by-step equation solver really saved me on algebra homework!"</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
-      <div class="ri"><div><div class="rm">Classmate • Mansur</div>"The 60-second sprint is super engaging—tested myself across all 5 subjects before class."</div><button class="lk" onclick="lk(this)">❤️ 6</button></div>
-      <div class="ri"><div><div class="rm">Classmate • Alyadir</div>"Loads instantly even on weak mobile internet with zero lag."</div><button class="lk" onclick="lk(this)">❤️ 4</button></div>
-      <div class="ri"><div><div class="rm">Classmate • Dimash</div>"Great for quickly reviewing physics and biology formulas between lessons."</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
-      <div class="ri"><div><div class="rm">Classmate • Dauren</div>"Much clearer and easier to follow than dense textbook chapters."</div><button class="lk" onclick="lk(this)">❤️ 4</button></div>
-      <div class="ri"><div><div class="rm">Classmate • Omirzakh</div>"Feels like a real mobile app—every tab responds immediately."</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
-      <div class="ri"><div><div class="rm">Classmate • Chingiz</div>"An awesome study companion for our entire Grade 11 class in Astana!"</div><button class="lk" onclick="lk(this)">❤️ 7</button></div>
-    </div>
-  </div>
-</div>
-<script>
-  function tab(n){ for(var i=0;i<4;i++){ document.getElementById('v'+i).className=(i===n)?'':'hide'; document.getElementById('b'+i).className=(i===n)?'nb on':'nb'; } }
-  function lk(b){ var n=parseInt(b.innerText.replace(/\D/g,''))||1; b.innerText='❤️ '+(n+1); b.style.borderColor='#f43f5e'; }
+      
