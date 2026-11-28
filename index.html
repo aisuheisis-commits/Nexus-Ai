@@ -3,96 +3,122 @@
 <head>
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>Nexus AI — Visual STEM & Language Tutor</title>
+   <title>Nexus AI v1.2 — Bilingual STEM & Language Platform</title>
    <style>
      :root { --bg:#0b1120; --card:#1e293b; --accent:#38bdf8; --text:#f8fafc; --muted:#94a3b8; --success:#22c55e; --border:#334155; }
      * { box-sizing:border-box; margin:0; padding:0; font-family:sans-serif; }
      body { background:var(--bg); color:var(--text); line-height:1.6; padding:18px; }
      .container { max-width:900px; margin:0 auto; }
-     header { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:18px; }
-     .logo { font-size:1.5rem; font-weight:800; color:var(--accent); }
-     .logo span { color:var(--muted); font-weight:400; font-size:0.85rem; display:block; }
-     .lang-btn { background:var(--card); color:var(--text); border:1px solid var(--border); padding:7px 14px; border-radius:8px; font-weight:600; }
-     .badge { display:inline-block; background:rgba(56,189,248,0.14); color:var(--accent); padding:5px 12px; border-radius:20px; font-size:0.8rem; font-weight:600; margin-bottom:16px; }
+     header { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:18px; gap:10px; }
+     .logo { font-size:1.55rem; font-weight:800; color:var(--accent); }
+     .logo span { color:var(--muted); font-weight:400; font-size:0.84rem; display:block; }
+     .lang-btn { background:var(--card); color:var(--text); border:1px solid var(--accent); padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; }
+     .stats-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:18px; }
+     .stat-card { background:rgba(30,41,59,0.85); border:1px solid var(--border); border-radius:12px; padding:12px; text-align:center; }
+     .stat-num { font-size:1.35rem; font-weight:800; color:var(--accent); }
+     .stat-lbl { font-size:0.75rem; color:var(--muted); margin-top:2px; }
+     .progress-wrap { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:18px; }
+     .progress-top { display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:6px; }
+     .progress-bar { height:8px; background:#0b1120; border-radius:6px; overflow:hidden; }
+     .progress-fill { height:100%; width:0%; background:var(--success); transition:0.3s; }
      .topics { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:20px; }
-     .topic-card { background:var(--card); border:1px solid var(--border); padding:14px; border-radius:12px; }
-     .topic-card.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+     .topic-card { background:var(--card); border:1px solid var(--border); padding:14px; border-radius:12px; cursor:pointer; }
+     .topic-card.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); background:rgba(30,41,59,0.98); }
      .topic-tag { font-size:0.72rem; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:4px; }
-     .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+     .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:20px; }
      .tabs { display:flex; gap:8px; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:12px; flex-wrap:wrap; }
-     .tab { background:transparent; color:var(--muted); border:none; padding:8px 12px; border-radius:8px; font-weight:600; font-size:0.88rem; }
+     .tab { background:transparent; color:var(--muted); border:none; padding:8px 12px; border-radius:8px; font-weight:600; font-size:0.88rem; cursor:pointer; }
      .tab.active { background:var(--accent); color:#0b1120; }
      .flow-step { display:flex; gap:12px; margin-bottom:12px; padding:14px; background:rgba(11,17,32,0.65); border-radius:10px; border-left:4px solid var(--accent); }
      .step-num { background:var(--accent); color:#0b1120; font-weight:800; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-     .flashcard { background:rgba(11,17,32,0.8); border:1px solid var(--border); border-radius:12px; padding:26px 16px; text-align:center; }
-     .ans { color:var(--success); margin-top:10px; font-weight:600; display:none; }
+     .flashcard { background:rgba(11,17,32,0.8); border:1px solid var(--border); border-radius:12px; padding:28px 16px; text-align:center; cursor:pointer; }
+     .ans { color:var(--success); margin-top:12px; font-weight:600; display:none; }
      .flashcard.open .ans { display:block; }
-     .quiz-opt { display:block; width:100%; text-align:left; background:rgba(11,17,32,0.65); color:var(--text); border:1px solid var(--border); padding:12px; border-radius:8px; margin-top:10px; }
+     .card-controls { display:flex; justify-content:space-between; align-items:center; margin-top:12px; }
+     .quiz-opt { display:block; width:100%; text-align:left; background:rgba(11,17,32,0.65); color:var(--text); border:1px solid var(--border); padding:12px; border-radius:8px; margin-top:10px; cursor:pointer; }
      .quiz-opt.correct { border-color:var(--success); background:rgba(34,197,94,0.2); }
      .quiz-opt.wrong { border-color:#ef4444; background:rgba(239,68,68,0.2); }
-     .preset-btn { background:rgba(56,189,248,0.14); color:var(--accent); border:1px solid rgba(56,189,248,0.35); padding:7px 12px; border-radius:8px; font-size:0.82rem; margin:0 6px 8px 0; }
+     .preset-btn { background:rgba(56,189,248,0.14); color:var(--accent); border:1px solid rgba(56,189,248,0.35); padding:7px 12px; border-radius:8px; font-size:0.82rem; margin:0 6px 8px 0; cursor:pointer; }
      .ai-input-row { display:flex; gap:8px; margin-top:10px; }
-     .ai-input { flex:1; background:var(--card); border:1px solid var(--border); color:var(--text); padding:10px; border-radius:8px; }
-     .ai-send { background:var(--accent); color:#0b1120; border:none; padding:10px 16px; border-radius:8px; font-weight:700; }
-     .ai-reply { margin-top:14px; padding:14px; background:rgba(11,17,32,0.8); border-radius:10px; border-left:3px solid var(--success); font-size:0.92rem; }
+     .ai-input { flex:1; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:10px; border-radius:8px; }
+     .ai-send { background:var(--accent); color:#0b1120; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; }
+     .ai-reply { margin-top:14px; padding:14px; background:rgba(11,17,32,0.8); border-radius:10px; border-left:3px solid var(--success); font-size:0.92rem; white-space:pre-line; }
+     .reviews-panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+     .review-item { background:rgba(11,17,32,0.6); border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:10px; font-size:0.88rem; }
+     .review-meta { color:var(--accent); font-size:0.76rem; font-weight:700; margin-bottom:3px; }
      .hidden { display:none; }
    </style>
 </head>
 <body>
    <div class="container">
      <header>
-       <div class="logo">Nexus AI <span>Visual STEM & Language Companion • Low-Bandwidth Ready</span></div>
-       <button class="lang-btn" onclick="switchLang()">RU / EN</button>
+       <div class="logo">Nexus AI <span id="subLogo">v1.2 • Student-Built STEM & Language Companion (Astana)</span></div>
+       <button class="lang-btn" id="langBtn" onclick="switchLang()">RU / EN</button>
      </header>
-     <div class="badge" id="badgeText">Astana Public School Initiative • 5 Core Subjects + AI Study Helper</div>
-     <div class="topics">
-       <div class="topic-card active" id="card0" onclick="pickSubj(0)"><div class="topic-tag">Math / Математика</div><h3>Quadratic Functions</h3><p style="font-size:0.8rem;color:var(--muted)">Parabolas & Roots</p></div>
-       <div class="topic-card" id="card1" onclick="pickSubj(1)"><div class="topic-tag">Biology / Биология</div><h3>Cellular Respiration</h3><p style="font-size:0.8rem;color:var(--muted)">ATP Energy Flow</p></div>
-       <div class="topic-card" id="card2" onclick="pickSubj(2)"><div class="topic-tag">CS / Информатика</div><h3>Python Loops & Logic</h3><p style="font-size:0.8rem;color:var(--muted)">Algorithms & Control</p></div>
-       <div class="topic-card" id="card3" onclick="pickSubj(3)"><div class="topic-tag">English / Английский</div><h3>Conditionals (0–3)</h3><p style="font-size:0.8rem;color:var(--muted)">Grammar & Nuance</p></div>
-       <div class="topic-card" id="card4" onclick="pickSubj(4)"><div class="topic-tag">Physics / Физика</div><h3>Newton's Laws</h3><p style="font-size:0.8rem;color:var(--muted)">Classical Mechanics</p></div>
+
+     <div class="stats-grid">
+       <div class="stat-card"><div class="stat-num" id="testerCount">5–15</div><div class="stat-lbl" id="stat1Lbl">Early Student Visitors</div></div>
+       <div class="stat-card"><div class="stat-num">5</div><div class="stat-lbl" id="stat2Lbl">Core Subjects</div></div>
+       <div class="stat-card"><div class="stat-num">15</div><div class="stat-lbl" id="stat3Lbl">Recall Cards</div></div>
      </div>
+
+     <div class="progress-wrap">
+       <div class="progress-top">
+         <span id="progTitle">Session Mastery Progress</span>
+         <span id="progVal">0 / 5 Subjects Checked</span>
+       </div>
+       <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+     </div>
+
+     <div class="topics">
+       <div class="topic-card active" id="card0" onclick="pickSubj(0)"><div class="topic-tag" id="tag0">Mathematics</div><h3 id="title0">Quadratic Functions</h3><p id="sub0" style="font-size:0.8rem;color:var(--muted)">Parabolas & Roots</p></div>
+       <div class="topic-card" id="card1" onclick="pickSubj(1)"><div class="topic-tag" id="tag1">Biology</div><h3 id="title1">Cellular Respiration</h3><p id="sub1" style="font-size:0.8rem;color:var(--muted)">ATP Energy Flow</p></div>
+       <div class="topic-card" id="card2" onclick="pickSubj(2)"><div class="topic-tag" id="tag2">Computer Science</div><h3 id="title2">Python Loops & Logic</h3><p id="sub2" style="font-size:0.8rem;color:var(--muted)">Algorithms & Control</p></div>
+       <div class="topic-card" id="card3" onclick="pickSubj(3)"><div class="topic-tag" id="tag3">English</div><h3 id="title3">Conditionals (0–3)</h3><p id="sub3" style="font-size:0.8rem;color:var(--muted)">Grammar & Nuance</p></div>
+       <div class="topic-card" id="card4" onclick="pickSubj(4)"><div class="topic-tag" id="tag4">Physics</div><h3 id="title4">Newton's Laws</h3><p id="sub4" style="font-size:0.8rem;color:var(--muted)">Classical Mechanics</p></div>
+     </div>
+
      <div class="panel">
        <div class="tabs">
          <button class="tab active" id="btnFlow" onclick="pickTab('flow')">1. Visual Flowchart</button>
-         <button class="tab" id="btnCards" onclick="pickTab('cards')">2. Recall Cards</button>
+         <button class="tab" id="btnCards" onclick="pickTab('cards')">2. Recall Cards (3)</button>
          <button class="tab" id="btnQuiz" onclick="pickTab('quiz')">3. Quick Check</button>
          <button class="tab" id="btnAi" onclick="pickTab('ai')">4. Nexus AI Tutor</button>
        </div>
        <div id="tabFlow">
-         <div id="flow0">
-           <div class="flow-step"><div class="step-num">1</div><div><strong>Standard Form: ax² + bx + c = 0</strong><p style="color:var(--muted)">If a &gt; 0, parabola opens upward; if a &lt; 0, downward.</p></div></div>
-           <div class="flow-step"><div class="step-num">2</div><div><strong>Discriminant: D = b² - 4ac</strong><p style="color:var(--muted)">D &gt; 0: 2 roots | D = 0: 1 vertex root | D &lt; 0: no real x-intercepts.</p></div></div>
-           <div class="flow-step"><div class="step-num">3</div><div><strong>Vertex: x = -b / (2a)</strong><p style="color:var(--muted)">Find x, plug back into f(x) to get y, and sketch the parabola.</p></div></div>
-         </div>
-         <div id="flow1" class="hidden">
-           <div class="flow-step"><div class="step-num">1</div><div><strong>Glycolysis (Cytoplasm)</strong><p style="color:var(--muted)">1 Glucose splits into 2 Pyruvate. Net gain: 2 ATP + 2 NADH. Anaerobic.</p></div></div>
-           <div class="flow-step"><div class="step-num">2</div><div><strong>Krebs Cycle (Mitochondrial Matrix)</strong><p style="color:var(--muted)">Produces 2 ATP, 6 NADH, and 2 FADH2 while releasing CO2.</p></div></div>
-           <div class="flow-step"><div class="step-num">3</div><div><strong>Electron Transport Chain (Cristae)</strong><p style="color:var(--muted)">Oxygen accepts electrons to form H2O. ATP Synthase yields ~34 ATP!</p></div></div>
-         </div>
-         <div id="flow2" class="hidden">
-           <div class="flow-step"><div class="step-num">1</div><div><strong>Variables & Lists</strong><p style="color:var(--muted)">Store student scores cleanly in variables before processing.</p></div></div>
-           <div class="flow-step"><div class="step-num">2</div><div><strong>Loops: for & while</strong><p style="color:var(--muted)">Use "for" for fixed sequences and "while" until a condition is met.</p></div></div>
-           <div class="flow-step"><div class="step-num">3</div><div><strong>Conditionals: if / elif / else</strong><p style="color:var(--muted)">Branch logic based on thresholds and return instant feedback.</p></div></div>
-         </div>
-         <div id="flow3" class="hidden">
-           <div class="flow-step"><div class="step-num">1</div><div><strong>Zero & First Conditional</strong><p style="color:var(--muted)">Zero: If + Present, Present (facts). First: If + Present, will + V1.</p></div></div>
-           <div class="flow-step"><div class="step-num">2</div><div><strong>Second Conditional</strong><p style="color:var(--muted)">If + Past Simple, would + V1 (hypothetical present situations).</p></div></div>
-           <div class="flow-step"><div class="step-num">3</div><div><strong>Third Conditional</strong><p style="color:var(--muted)">If + Past Perfect, would have + V3 (unreal past regrets).</p></div></div>
-         </div>
-         <div id="flow4" class="hidden">
-           <div class="flow-step"><div class="step-num">1</div><div><strong>1st Law: Inertia</strong><p style="color:var(--muted)">Object stays at rest or constant velocity unless net force is non-zero.</p></div></div>
-           <div class="flow-step"><div class="step-num">2</div><div><strong>2nd Law: F_net = m · a</strong><p style="color:var(--muted)">Acceleration is proportional to net force and inversely proportional to mass.</p></div></div>
-           <div class="flow-step"><div class="step-num">3</div><div><strong>3rd Law: Action–Reaction</strong><p style="color:var(--muted)">Equal and opposite forces always act on TWO DIFFERENT objects.</p></div></div>
-         </div>
+         <div class="flow-step"><div class="step-num">1</div><div><strong id="st1"></strong><p id="sd1" style="color:var(--muted);margin-top:4px;"></p></div></div>
+         <div class="flow-step"><div class="step-num">2</div><div><strong id="st2"></strong><p id="sd2" style="color:var(--muted);margin-top:4px;"></p></div></div>
+         <div class="flow-step"><div class="step-num">3</div><div><strong id="st3"></strong><p id="sd3" style="color:var(--muted);margin-top:4px;"></p></div></div>
        </div>
        <div id="tabCards" class="hidden">
-         <div class="flashcard" onclick="this.classList.toggle('open')">
-           <h3 id="fcQ">Formula for the x-coordinate of a parabola's vertex?</h3>
-           <p class="ans" id="fcA">x = -b / (2a)</p>
-           <small style="color:var(--accent);margin-top:10px;display:block;">Tap card to show / hide answer</small>
+         <div class="flashcard" id="fcBox" onclick="this.classList.toggle('open')">
+           <h3 id="fcQ"></h3>
+           <p class="ans" id="fcA"></p>
+           <small id="fcHint" style="color:var(--accent);margin-top:12px;display:block;"></small>
+         </div>
+         <div class="card-controls">
+           <span id="cardCounter" style="font-size:0.85rem;color:var(--muted);">Card 1 / 3</span>
+           <button class="lang-btn" id="nextBtn" onclick="nextCard()">Next Card →</button>
          </div>
        </div>
        <div id="tabQuiz" class="hidden">
-         <h3 id="qzQ" style="margin-bottom:10px;">If f(x) = -2x² + 4x + 1, which way does the parabola open?</h3>
-         
+         <h3 id="qzQ" style="margin-bottom:10px;"></h3>
+         <button class="quiz-opt" id="qo0" onclick="ansQuiz(0)"></button>
+         <button class="quiz-opt" id="qo1" onclick="ansQuiz(1)"></button>
+         <button class="quiz-opt" id="qo2" onclick="ansQuiz(2)"></button>
+       </div>
+       <div id="tabAi" class="hidden">
+         <button class="preset-btn" id="pBtn0" onclick="presetAi(0)"></button>
+         <button class="preset-btn" id="pBtn1" onclick="presetAi(1)"></button>
+         <button class="preset-btn" id="pBtn2" onclick="presetAi(2)"></button>
+         <div class="ai-input-row">
+           <input class="ai-input" id="userQ" />
+           <button class="ai-send" id="askBtn" onclick="customAi()"></button>
+         </div>
+         <div class="ai-reply" id="aiOut"></div>
+       </div>
+     </div>
+
+     <div class="reviews-panel">
+       <h3 id="revTitle" style="font-size:1.05rem;">Early Pilot Reviews (5–15 Student Visitors)</h3>
+            
