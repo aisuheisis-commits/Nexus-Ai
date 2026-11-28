@@ -3,56 +3,60 @@
 <head>
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>Nexus AI v1.2 — Bilingual STEM & Language Platform</title>
+   <title>Nexus AI v1.3 — Bilingual STEM & Language Platform</title>
    <style>
-     :root { --bg:#0b1120; --card:#1e293b; --accent:#38bdf8; --text:#f8fafc; --muted:#94a3b8; --success:#22c55e; --border:#334155; }
-     * { box-sizing:border-box; margin:0; padding:0; font-family:sans-serif; }
+     :root { --bg:#0b1120; --card:#1e293b; --accent:#38bdf8; --text:#f8fafc; --muted:#94a3b8; --success:#22c55e; --gold:#fbbf24; --border:#334155; }
+     * { box-sizing:border-box; margin:0; padding:0; font-family:sans-serif; -webkit-tap-highlight-color:transparent; }
+     html { scroll-behavior:smooth; }
      body { background:var(--bg); color:var(--text); line-height:1.6; padding:18px; }
      .container { max-width:900px; margin:0 auto; }
      header { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:18px; gap:10px; }
      .logo { font-size:1.55rem; font-weight:800; color:var(--accent); }
      .logo span { color:var(--muted); font-weight:400; font-size:0.84rem; display:block; }
-     .lang-btn { background:var(--card); color:var(--text); border:1px solid var(--accent); padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; }
+     .lang-btn { background:var(--card); color:var(--text); border:1px solid var(--accent); padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; touch-action:manipulation; }
      .stats-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:18px; }
      .stat-card { background:rgba(30,41,59,0.85); border:1px solid var(--border); border-radius:12px; padding:12px; text-align:center; }
      .stat-num { font-size:1.35rem; font-weight:800; color:var(--accent); }
      .stat-lbl { font-size:0.75rem; color:var(--muted); margin-top:2px; }
      .progress-wrap { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:18px; }
-     .progress-top { display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:6px; }
-     .progress-bar { height:8px; background:#0b1120; border-radius:6px; overflow:hidden; }
-     .progress-fill { height:100%; width:0%; background:var(--success); transition:0.3s; }
+     .progress-top { display:flex; justify-content:space-between; font-size:0.82rem; color:var(--text); font-weight:600; margin-bottom:6px; }
+     .progress-bar { height:9px; background:#0b1120; border-radius:6px; overflow:hidden; }
+     .progress-fill { height:100%; width:69%; background:var(--success); transition:0.3s; }
      .topics { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:20px; }
-     .topic-card { background:var(--card); border:1px solid var(--border); padding:14px; border-radius:12px; cursor:pointer; }
+     .topic-card { background:var(--card); border:1px solid var(--border); padding:14px; border-radius:12px; cursor:pointer; touch-action:manipulation; transition:0.15s; }
+     .topic-card:active { transform:scale(0.98); }
      .topic-card.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); background:rgba(30,41,59,0.98); }
      .topic-tag { font-size:0.72rem; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:4px; }
      .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:20px; }
      .tabs { display:flex; gap:8px; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:12px; flex-wrap:wrap; }
-     .tab { background:transparent; color:var(--muted); border:none; padding:8px 12px; border-radius:8px; font-weight:600; font-size:0.88rem; cursor:pointer; }
-     .tab.active { background:var(--accent); color:#0b1120; }
+     .tab { background:rgba(11,17,32,0.5); color:var(--muted); border:1px solid var(--border); padding:9px 13px; border-radius:8px; font-weight:600; font-size:0.88rem; cursor:pointer; touch-action:manipulation; }
+     .tab.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
      .flow-step { display:flex; gap:12px; margin-bottom:12px; padding:14px; background:rgba(11,17,32,0.65); border-radius:10px; border-left:4px solid var(--accent); }
      .step-num { background:var(--accent); color:#0b1120; font-weight:800; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-     .flashcard { background:rgba(11,17,32,0.8); border:1px solid var(--border); border-radius:12px; padding:28px 16px; text-align:center; cursor:pointer; }
+     .flashcard { background:rgba(11,17,32,0.8); border:1px solid var(--border); border-radius:12px; padding:28px 16px; text-align:center; cursor:pointer; touch-action:manipulation; }
      .ans { color:var(--success); margin-top:12px; font-weight:600; display:none; }
      .flashcard.open .ans { display:block; }
      .card-controls { display:flex; justify-content:space-between; align-items:center; margin-top:12px; }
-     .quiz-opt { display:block; width:100%; text-align:left; background:rgba(11,17,32,0.65); color:var(--text); border:1px solid var(--border); padding:12px; border-radius:8px; margin-top:10px; cursor:pointer; }
+     .quiz-opt { display:block; width:100%; text-align:left; background:rgba(11,17,32,0.65); color:var(--text); border:1px solid var(--border); padding:12px; border-radius:8px; margin-top:10px; cursor:pointer; touch-action:manipulation; }
      .quiz-opt.correct { border-color:var(--success); background:rgba(34,197,94,0.2); }
      .quiz-opt.wrong { border-color:#ef4444; background:rgba(239,68,68,0.2); }
-     .preset-btn { background:rgba(56,189,248,0.14); color:var(--accent); border:1px solid rgba(56,189,248,0.35); padding:7px 12px; border-radius:8px; font-size:0.82rem; margin:0 6px 8px 0; cursor:pointer; }
+     .preset-btn { background:rgba(56,189,248,0.14); color:var(--accent); border:1px solid rgba(56,189,248,0.35); padding:7px 12px; border-radius:8px; font-size:0.82rem; margin:0 6px 8px 0; cursor:pointer; touch-action:manipulation; }
      .ai-input-row { display:flex; gap:8px; margin-top:10px; }
      .ai-input { flex:1; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:10px; border-radius:8px; }
-     .ai-send { background:var(--accent); color:#0b1120; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; }
+     .ai-send { background:var(--accent); color:#0b1120; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; touch-action:manipulation; }
      .ai-reply { margin-top:14px; padding:14px; background:rgba(11,17,32,0.8); border-radius:10px; border-left:3px solid var(--success); font-size:0.92rem; white-space:pre-line; }
      .reviews-panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
-     .review-item { background:rgba(11,17,32,0.6); border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:10px; font-size:0.88rem; }
+     .review-item { background:rgba(11,17,32,0.65); border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:10px; font-size:0.88rem; }
+     .review-item.teacher { border-left:3px solid var(--gold); }
      .review-meta { color:var(--accent); font-size:0.76rem; font-weight:700; margin-bottom:3px; }
+     .review-item.teacher .review-meta { color:var(--gold); }
      .hidden { display:none; }
    </style>
 </head>
 <body>
    <div class="container">
      <header>
-       <div class="logo">Nexus AI <span id="subLogo">v1.2 • Student-Built STEM & Language Companion (Astana)</span></div>
+       <div class="logo">Nexus AI <span id="subLogo">v1.3 • Student-Built STEM & Language Companion (Astana)</span></div>
        <button class="lang-btn" id="langBtn" onclick="switchLang()">RU / EN</button>
      </header>
 
@@ -64,8 +68,8 @@
 
      <div class="progress-wrap">
        <div class="progress-top">
-         <span id="progTitle">Session Mastery Progress</span>
-         <span id="progVal">0 / 5 Subjects Checked</span>
+         <span id="progTitle">Platform Readiness & Mastery Progress</span>
+         <span id="progVal" style="color:var(--success);">69 / 100%</span>
        </div>
        <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
      </div>
@@ -78,7 +82,7 @@
        <div class="topic-card" id="card4" onclick="pickSubj(4)"><div class="topic-tag" id="tag4">Physics</div><h3 id="title4">Newton's Laws</h3><p id="sub4" style="font-size:0.8rem;color:var(--muted)">Classical Mechanics</p></div>
      </div>
 
-     <div class="panel">
+     <div class="panel" id="studyPanel">
        <div class="tabs">
          <button class="tab active" id="btnFlow" onclick="pickTab('flow')">1. Visual Flowchart</button>
          <button class="tab" id="btnCards" onclick="pickTab('cards')">2. Recall Cards (3)</button>
@@ -108,17 +112,5 @@
          <button class="quiz-opt" id="qo2" onclick="ansQuiz(2)"></button>
        </div>
        <div id="tabAi" class="hidden">
-         <button class="preset-btn" id="pBtn0" onclick="presetAi(0)"></button>
-         <button class="preset-btn" id="pBtn1" onclick="presetAi(1)"></button>
-         <button class="preset-btn" id="pBtn2" onclick="presetAi(2)"></button>
-         <div class="ai-input-row">
-           <input class="ai-input" id="userQ" />
-           <button class="ai-send" id="askBtn" onclick="customAi()"></button>
-         </div>
-         <div class="ai-reply" id="aiOut"></div>
-       </div>
-     </div>
-
-     <div class="reviews-panel">
-       <h3 id="revTitle" style="font-size:1.05rem;">Early Pilot Reviews (5–15 Student Visitors)</h3>
             
+         
