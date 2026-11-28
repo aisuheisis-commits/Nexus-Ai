@@ -1,712 +1,133 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS AI v2.0</title>
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:22px;
- background:#0b1222;color:#f1f5f9;
- font-family:Arial,sans-serif;
-}
-header{
- display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;
- border-bottom:1px solid #34445c;padding-bottom:20px;
-}
-h1{color:#42c5ff;font-size:30px;margin:0}
-h2{margin-top:0}
-.sub{color:#94a3b8;margin-top:8px}
-button{
- background:#1e2b40;color:white;
- border:1px solid #40516b;border-radius:11px;
- padding:12px 16px;cursor:pointer;font-size:15px;
-}
-button:hover{border-color:#42c5ff}
-button.active{background:#42c5ff;color:#071525}
-button:disabled{opacity:.5;cursor:not-allowed}
-.panel,.stat,.subject{
- background:#1e2b40;border:1px solid #34445c;
- border-radius:16px;padding:18px;
-}
-.panel{margin-top:22px}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin:24px 0;
-}
-.stat{text-align:center;color:#94a3b8}
-.stat strong{
- display:block;color:#42c5ff;
- font-size:27px;margin-bottom:8px;
-}
-.progress{
- height:12px;background:#071225;
- border-radius:20px;margin-top:12px;overflow:hidden;
-}
-.progress div{
- height:100%;background:#20c879;width:0%;
- transition:.3s;
-}
-.subjects{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:13px;margin:24px 0;
-}
-.subject{cursor:pointer}
-.subject:hover,.subject.selected{border:2px solid #42c5ff}
-.subject small{color:#42c5ff;font-weight:bold}
-.subject h3{margin-bottom:0}
-.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
-.content{
- background:#101a2e;padding:17px;border-radius:13px;
- min-height:180px;
-}
-.step{
- padding:17px;margin:12px 0;
- background:#1b2940;border-left:4px solid #42c5ff;
- border-radius:10px;
-}
-.card{
- background:#1e304b;border:1px solid #42c5ff;
- padding:28px 15px;text-align:center;
- border-radius:13px;margin:15px 0;cursor:pointer;
- min-height:120px;
-}
-.card small{color:#42c5ff}
-.question{
- background:#1b2940;padding:17px;
- border-radius:12px;margin:15px 0;
-}
-.option{
- display:block;width:100%;text-align:left;
- margin-top:9px;
-}
-.option.chosen{background:#16466a;border-color:#42c5ff}
-.option.right{border-color:#20c879}
-.option.wrong{border-color:#ef6464}
-.feedback{
- background:#172c43;border-left:4px solid #42c5ff;
- padding:17px;border-radius:10px;line-height:1.7;
- margin-top:15px;
-}
-.result{font-size:27px;color:#42c5ff;font-weight:bold}
-.review{
- background:#101a2e;border:1px solid #34445c;
- padding:17px;border-radius:13px;margin-top:13px;
-}
-.review h4{color:#fbbf24;margin:0 0 12px}
-.like{color:#ff8294;margin-top:12px}
-.form{display:flex;gap:10px;flex-wrap:wrap}
-input{
- flex:1;min-width:150px;padding:13px;
- border-radius:10px;border:1px solid #40516b;
- background:#101a2e;color:white;font-size:15px;
-}
-footer{text-align:center;color:#64748b;padding:30px}
-@media(max-width:500px){
- body{padding:13px}
- .stats{gap:6px}
- .stat{padding:12px 5px}
- .stat strong{font-size:21px}
-}
-</style>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Nexus AI v2.0</title>
+   <style>
+     :root { --bg:#0b1120; --card:#1e293b; --accent:#38bdf8; --text:#f8fafc; --muted:#94a3b8; --ok:#22c55e; --gold:#fbbf24; --b:#334155; }
+     * { box-sizing:border-box; margin:0; padding:0; font-family:sans-serif; }
+     html { scroll-behavior:smooth; }
+     body { background:var(--bg); color:var(--text); line-height:1.45; padding:14px; }
+     .wrap { max-width:860px; margin:0 auto; }
+     header { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--b); margin-bottom:14px; }
+     .logo { font-size:1.4rem; font-weight:800; color:var(--accent); }
+     .logo span { color:var(--muted); font-weight:400; font-size:0.8rem; display:block; }
+     .btn { background:var(--card); color:var(--text); border:1px solid var(--accent); padding:7px 12px; border-radius:8px; font-weight:700; cursor:pointer; }
+     .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+     .sc { background:var(--card); border:1px solid var(--b); border-radius:10px; padding:9px; text-align:center; }
+     .sn { font-size:1.25rem; font-weight:800; color:var(--accent); }
+     .sl { font-size:0.72rem; color:var(--muted); }
+     .prog { background:var(--card); border:1px solid var(--b); border-radius:10px; padding:9px 12px; margin-bottom:14px; }
+     .pt { display:flex; justify-content:space-between; font-size:0.78rem; font-weight:600; margin-bottom:4px; }
+     .pb { height:8px; background:var(--bg); border-radius:6px; overflow:hidden; }
+     .pf { height:100%; width:69%; background:var(--ok); transition:0.3s; }
+     .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+     .tc { background:var(--card); border:1px solid var(--b); padding:11px; border-radius:10px; cursor:pointer; }
+     .tc.on { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+     .tag { font-size:0.68rem; text-transform:uppercase; color:var(--accent); font-weight:700; }
+     .panel { background:var(--card); border:1px solid var(--b); border-radius:12px; padding:14px; margin-bottom:16px; }
+     .tabs { display:flex; gap:5px; margin-bottom:12px; flex-wrap:wrap; }
+     .tab { background:rgba(11,17,32,0.6); color:var(--muted); border:1px solid var(--b); padding:7px 10px; border-radius:8px; font-weight:600; font-size:0.8rem; cursor:pointer; }
+     .tab.on { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+     .step { display:flex; gap:9px; margin-bottom:9px; padding:11px; background:rgba(11,17,32,0.7); border-radius:8px; border-left:3px solid var(--accent); }
+     .num { background:var(--accent); color:#0b1120; font-weight:800; width:21px; height:21px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.78rem; }
+     .fc { background:rgba(11,17,32,0.85); border:1px solid var(--b); border-radius:10px; padding:22px 12px; text-align:center; cursor:pointer; }
+     .ans { color:var(--ok); margin-top:9px; font-weight:600; display:none; }
+     .fc.open .ans { display:block; }
+     .qo { display:block; width:100%; text-align:left; background:rgba(11,17,32,0.7); color:var(--text); border:1px solid var(--b); padding:10px; border-radius:8px; margin-top:7px; cursor:pointer; }
+     .qo.ok { border-color:var(--ok); background:rgba(34,197,94,0.2); }
+     .qo.no { border-color:#ef4444; background:rgba(239,68,68,0.2); }
+     .box-in { background:rgba(11,17,32,0.8); border:1px solid var(--b); border-radius:9px; padding:11px; margin-top:10px; font-size:0.88rem; white-space:pre-line; }
+     .row { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+     input { flex:1; min-width:70px; background:var(--bg); border:1px solid var(--b); color:var(--text); padding:8px; border-radius:8px; }
+     .rev { background:var(--card); border:1px solid var(--b); border-radius:12px; padding:14px; }
+     .ri { background:rgba(11,17,32,0.7); border:1px solid var(--b); border-radius:9px; padding:10px; margin-top:8px; font-size:0.84rem; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+     .ri.t { border-left:3px solid var(--gold); }
+     .rm { color:var(--accent); font-size:0.73rem; font-weight:700; margin-bottom:2px; }
+     .ri.t .rm { color:var(--gold); }
+     .lk { background:rgba(56,189,248,0.12); color:var(--text); border:1px solid var(--b); padding:5px 9px; border-radius:7px; font-size:0.78rem; cursor:pointer; white-space:nowrap; }
+     .lk.liked { border-color:#f43f5e; color:#f43f5e; }
+     .hide { display:none; }
+   </style>
 </head>
-
 <body>
-
-<header>
- <div>
-  <h1>NEXUS AI</h1>
-  <div class="sub">v2.0 • Student-Built STEM & Language Companion</div>
- </div>
- <button onclick="toggleLanguage()" id="langButton">RU / EN</button>
-</header>
-
-<div class="stats">
- <div class="stat">
-  <strong id="visitorCount">5–15</strong>
-  Early Visitors
- </div>
- <div class="stat">
-  <strong>5</strong>
-  Core Subjects
- </div>
- <div class="stat">
-  <strong id="cardCount">15</strong>
-  Recall Cards
- </div>
-</div>
-
-<div class="panel">
- <b>Platform Readiness & Mastery</b>
- <span id="masteryText" style="float:right;color:#20c879">69 / 100%</span>
- <div class="progress"><div id="masteryBar"></div></div>
-</div>
-
-<div class="subjects" id="subjects"></div>
-
-<div class="panel">
- <div class="tabs">
-  <button class="active" onclick="showTab('flow',this)">1. Flowchart</button>
-  <button onclick="showTab('cards',this)">2. Cards</button>
-  <button onclick="showTab('quiz',this)">3. Quiz</button>
-  <button onclick="showTab('tutor',this)">4. AI Tutor</button>
- </div>
- <div class="content" id="content"></div>
-</div>
-
-<div class="panel">
- <h2>Teacher & Peer Reviews</h2>
- <div class="form">
-  <input id="reviewInput" placeholder="Add your review...">
-  <button onclick="addReview()">Post</button>
- </div>
- <div id="reviews"></div>
-</div>
-
-<footer>NEXUS AI © 2026 • Learn smarter. Build your future.</footer>
-
-<script>
-
-// ==================================
-// 1. SUBJECT DATABASE
-// ==================================
-
-const subjects = {
-
- Mathematics:{
-  title:"Quadratic Functions",
-  flow:[
-   "Understand the quadratic equation",
-   "Identify coefficients a, b and c",
-   "Calculate the discriminant",
-   "Find the roots",
-   "Check your answer"
-  ],
-  cards:[
-   ["What is a quadratic function?","A function written as ax² + bx + c, where a ≠ 0."],
-   ["What is the discriminant?","D = b² − 4ac."],
-   ["What does D = 0 mean?","The equation has one repeated real root."]
-  ],
-  questions:[
-   {q:"What is the standard form of a quadratic equation?",
-    o:["ax² + bx + c = 0","ax + b = 0","ax³ + b = 0","ax⁴ + b = 0"],a:0,
-    e:"A quadratic equation has degree 2."},
-   {q:"Calculate D if a=1, b=4, c=3.",
-    o:["4","8","16","12"],a:0,
-    e:"D = b² − 4ac = 16 − 12 = 4."},
-   {q:"How many distinct real roots if D is negative?",
-    o:["Two","One","Zero","Three"],a:2,
-    e:"A negative discriminant means there are no real roots."},
-   {q:"What is the value of x² when x = 3?",
-    o:["6","9","12","3"],a:1,
-    e:"3² = 9."},
-   {q:"What is the coefficient a in 2x² + 5x + 3 = 0?",
-    o:["5","3","2","1"],a:2,
-    e:"The coefficient of x² is 2."}
-  ]
- },
-
- Biology:{
-  title:"Cellular Respiration",
-  flow:[
-   "Glucose enters the process",
-   "Glycolysis takes place",
-   "Pyruvate is processed",
-   "Krebs cycle occurs",
-   "Electron transport produces ATP"
-  ],
-  cards:[
-   ["What is cellular respiration?","The process of releasing energy from glucose."],
-   ["Where does glycolysis occur?","In the cytoplasm."],
-   ["What is ATP?","The main energy-carrying molecule in cells."]
-  ],
-  questions:[
-   {q:"Where does glycolysis occur?",
-    o:["Nucleus","Cytoplasm","Ribosome","Chloroplast"],a:1,
-    e:"Glycolysis takes place in the cytoplasm."},
-   {q:"What is the main purpose of cellular respiration?",
-    o:["Produce glucose","Release usable energy","Store sunlight","Make proteins"],a:1,
-    e:"Cells release energy from nutrients to produce ATP."},
-   {q:"Which organelle is central to aerobic respiration?",
-    o:["Mitochondrion","Nucleus","Golgi apparatus","Ribosome"],a:0,
-    e:"Mitochondria are the main site of aerobic respiration."},
-   {q:"Which molecule stores usable cellular energy?",
-    o:["DNA","ATP","RNA","Water"],a:1,
-    e:"ATP is the main energy currency of cells."},
-   {q:"Which gas is used in aerobic respiration?",
-    o:["Nitrogen","Carbon dioxide","Oxygen","Hydrogen"],a:2,
-    e:"Oxygen is used in aerobic cellular respiration."}
-  ]
- },
-
- "Computer Science":{
-  title:"Python Loops & Logic",
-  flow:[
-   "Understand the problem",
-   "Choose a loop",
-   "Set the condition",
-   "Execute the code",
-   "Check the output"
-  ],
-  cards:[
-   ["What is a for loop?","A loop used to iterate over a sequence."],
-   ["What is a while loop?","A loop that continues while a condition is true."],
-   ["What does break do?","It exits the current loop."]
-  ],
-  questions:[
-   {q:"Which loop iterates over a sequence?",
-    o:["if","for","break","return"],a:1,
-    e:"A for loop iterates through sequence elements."},
-   {q:"What does break do?",
-    o:["Starts a loop","Skips a program","Exits a loop","Creates a function"],a:2,
-    e:"Break terminates the nearest enclosing loop."},
-   {q:"What is the output of print(2 + 3)?",
-    o:["23","6","5","Error"],a:2,
-    e:"The addition of 2 and 3 equals 5."},
-   {q:"Which symbol checks equality in Python?",
-    o:["=","==",":=","!="],a:1,
-    e:"The double equals operator checks equality."},
-   {q:"What does range(3) generate?",
-    o:["1, 2, 3","0, 1, 2","0, 1, 2, 3","3, 4, 5"],a:1,
-    e:"range(3) generates 0, 1 and 2."}
-  ]
- },
-
- English:{
-  title:"Conditionals (0–3)",
-  flow:[
-   "Identify the situation",
-   "Choose the conditional type",
-   "Select the correct tense",
-   "Build the sentence",
-   "Check the meaning"
-  ],
-  cards:[
-   ["Zero Conditional","If + present simple, present simple."],
-   ["First Conditional","If + present simple, will + base verb."],
-   ["Second Conditional","If + past simple, would + base verb."]
-  ],
-  questions:[
-   {q:"Which conditional describes general truths?",
-    o:["First","Second","Zero","Third"],a:2,
-    e:"Zero conditional describes facts and general truths."},
-   {q:"Complete: If it rains, I ___ home.",
-    o:["stay","will stay","would stay","stayed"],a:1,
-    e:"First conditional uses will in the result clause."},
-   {q:"Which conditional describes an unreal present situation?",
-    o:["Zero","First","Second","Third"],a:2,
-    e:"Second conditional describes hypothetical situations."},
-   {q:"Complete: If you heat ice, it ___.",
-    o:["melts","will melted","would melt","melted"],a:0,
-    e:"Zero conditional uses present simple in both clauses."},
-   {q:"Which conditional commonly uses had + past participle?",
-    o:["Zero","First","Second","Third"],a:3,
-    e:"Third conditional uses if + past perfect."}
-  ]
- },
-
- Physics:{
-  title:"Newton's Laws",
-  flow:[
-   "Identify the forces",
-   "Determine the object's mass",
-   "Calculate acceleration",
-   "Apply Newton's laws",
-   "Interpret the result"
-  ],
-  cards:[
-   ["Newton's First Law","An object maintains its state unless acted on by a net external force."],
-   ["Newton's Second Law","F = ma."],
-   ["Newton's Third Law","Every action has an equal and opposite reaction."]
-  ],
-  questions:[
-   {q:"What is Newton's Second Law?",
-    o:["F = ma","E = mc²","P = IV","v = d/t"],a:0,
-    e:"Force equals mass multiplied by acceleration."},
-   {q:"What is the SI unit of force?",
-    o:["Joule","Watt","Newton","Pascal"],a:2,
-    e:"Force is measured in newtons (N)."},
-   {q:"An object has mass 2 kg and acceleration 3 m/s². Find force.",
-    o:["5 N","6 N","9 N","3 N"],a:1,
-    e:"F = ma = 2 × 3 = 6 N."},
-   {q:"Which law describes inertia?",
-    o:["First law","Second law","Third law","Law of gravity"],a:0,
-    e:"Newton's First Law is also called the law of inertia."},
-   {q:"If net force is zero, acceleration is:",
-    o:["Always increasing","Zero","Negative","Infinite"],a:1,
-    e:"Newton's Second Law gives zero acceleration when net force is zero."}
-  ]
- }
-
-};
-
-// ==================================
-// 2. APPLICATION STATE
-// ==================================
-
-let current="Mathematics";
-let currentTab="flow";
-let cardIndex=0;
-let flipped=false;
-let answers={};
-let result=null;
-
-function getStored(key,fallback){
- try{
-  const value=localStorage.getItem(key);
-  return value===null?fallback:JSON.parse(value);
- }catch(e){return fallback;}
-}
-
-function save(key,value){
- try{localStorage.setItem(key,JSON.stringify(value));}
- catch(e){console.warn("Storage unavailable");}
-}
-
-// ==================================
-// 3. SUBJECT NAVIGATION
-// ==================================
-
-function renderSubjects(){
- const box=document.getElementById("subjects");
- box.innerHTML="";
-
- Object.keys(subjects).forEach(name=>{
-  const div=document.createElement("div");
-  div.className="subject "+(current===name?"selected":"");
-  div.innerHTML=`
-   <small>${name.toUpperCase()}</small>
-   <h3>${subjects[name].title}</h3>
-  `;
-  div.onclick=()=>selectSubject(name);
-  box.appendChild(div);
- });
-}
-
-function selectSubject(name){
- current=name;
- cardIndex=0;
- flipped=false;
- answers={};
- result=null;
- renderSubjects();
- renderTab();
-}
-
-function showTab(tab,button){
- currentTab=tab;
- document.querySelectorAll(".tabs button")
-  .forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderTab();
-}
-
-function renderTab(){
- if(currentTab==="flow")renderFlow();
- if(currentTab==="cards")renderCards();
- if(currentTab==="quiz")renderQuiz();
- if(currentTab==="tutor")renderTutor();
-}
-
-// ==================================
-// 4. FLOWCHART
-// ==================================
-
-function renderFlow(){
- const data=subjects[current];
- document.getElementById("content").innerHTML=`
-  <h2>${data.title} — Learning Flowchart</h2>
-  ${data.flow.map((step,i)=>`
-   <div class="step">
-    <b style="color:#42c5ff">${i+1}.</b> ${step}
-    ${i<data.flow.length-1?'<div style="color:#42c5ff;margin-top:10px">↓</div>':''}
-   </div>
-  `).join("")}
- `;
-}
-
-// ==================================
-// 5. RECALL CARDS
-// ==================================
-
-function renderCards(){
- const cards=subjects[current].cards;
- const card=cards[cardIndex];
-
- document.getElementById("content").innerHTML=`
-  <h2>Recall Cards</h2>
-  <p>Card ${cardIndex+1} of ${cards.length}</p>
-  <div class="card" onclick="flipCard()">
-   <small>${flipped?"ANSWER":"QUESTION"}</small>
-   <h3>${flipped?card[1]:card[0]}</h3>
-   <p style="color:#94a3b8">Tap to flip</p>
-  </div>
-  <button onclick="changeCard(-1)">Previous</button>
-  <button onclick="changeCard(1)">Next</button>
- `;
- document.getElementById("cardCount").textContent=
-  Object.values(subjects).reduce((n,s)=>n+s.cards.length,0);
-}
-
-function flipCard(){
- flipped=!flipped;
- renderCards();
-}
-
-function changeCard(direction){
- const length=subjects[current].cards.length;
- cardIndex=(cardIndex+direction+length)%length;
- flipped=false;
- renderCards();
-}
-
-// ==================================
-// 6. REAL QUIZ SYSTEM
-// ==================================
-
-function renderQuiz(){
- const box=document.getElementById("content");
- const questions=subjects[current].questions;
-
- if(result!==null){
-  const percent=Math.round(result.score/questions.length*100);
-
-  box.innerHTML=`
-   <h2>Quiz Completed!</h2>
-   <div class="result">${result.score} / ${questions.length}</div>
-   <h3>${percent}% Correct</h3>
-   <div class="progress">
-    <div style="width:${percent}%"></div>
-   </div>
-   <p>${percent===100?"Excellent work! Perfect result!":
-       percent>=60?"Good progress! Keep learning!":
-       "Keep practicing. You can improve!"}</p>
-
-   <h3>Answer Review</h3>
-
-   ${questions.map((q,i)=>`
-    <div class="question">
-     <b>${i+1}. ${q.q}</b>
-     <p>Your answer: ${answers[i]===undefined?
-       "Not answered":q.o[answers[i]]}</p>
-     <p style="color:#20c879">
-      Correct answer: ${q.o[q.a]}
-     </p>
-     <p>${q.e}</p>
-    </div>
-   `).join("")}
-
-   <button class="active" onclick="restartQuiz()">Try Again</button>
-   <button onclick="openTutor()">Get AI Feedback</button>
-  `;
-  return;
- }
-
- box.innerHTML=`
-  <h2>${current} Assessment</h2>
-  <p>Answer all questions and submit your test.</p>
-
-  ${questions.map((q,i)=>`
-   <div class="question">
-    <b>${i+1}. ${q.q}</b>
-    ${q.o.map((option,j)=>`
-     <button class="option ${answers[i]===j?"chosen":""}"
-      onclick="chooseAnswer(${i},${j})">
-      ${"ABCD"[j]}. ${option}
-     </button>
-    `).join("")}
-   </div>
-  `).join("")}
-
-  <button class="active" onclick="submitQuiz()">Submit Quiz</button>
-  <p id="quizStatus"></p>
- `;
-}
-
-function chooseAnswer(question,option){
- answers[question]=option;
- renderQuiz();
-}
-
-function submitQuiz(){
- const questions=subjects[current].questions;
-
- if(Object.keys(answers).length!==questions.length){
-  document.getElementById("quizStatus").textContent=
-   "Please answer every question before submitting.";
-  return;
- }
-
- let score=0;
- questions.forEach((q,i)=>{
-  if(answers[i]===q.a)score++;
- });
-
- result={score,subject:current};
- save("nexusLastResult",result);
-
- const history=getStored("nexusHistory",{});
- history[current]={
-  score:score,
-  total:questions.length,
-  date:new Date().toISOString()
- };
- save("nexusHistory",history);
-
- updateMastery();
- renderQuiz();
-}
-
-function restartQuiz(){
- answers={};
- result=null;
- renderQuiz();
-}
-
-// ==================================
-// 7. AI TUTOR FEEDBACK
-// ==================================
-
-function openTutor(){
- currentTab="tutor";
- document.querySelectorAll(".tabs button")
-  .forEach(b=>b.classList.remove("active"));
- document.querySelectorAll(".tabs button")[3]
-  .classList.add("active");
- renderTutor();
-}
-
-function renderTutor(){
- const box=document.getElementById("content");
- const questions=subjects[current].questions;
-
- if(result===null){
-  box.innerHTML=`
-   <h2>NEXUS AI Tutor</h2>
-   <p>Complete a quiz to receive personalized learning feedback.</p>
-   <div class="feedback">
-    Your tutor will analyze your answers, identify knowledge gaps
-    and suggest what you should study next.
-   </div>
-  `;
-  return;
- }
-
- const wrong=questions.filter((q,i)=>answers[i]!==q.a);
- const percent=Math.round(result.score/questions.length*100);
-
- let advice="";
-
- if(percent===100){
-  advice="Outstanding! You demonstrated excellent understanding. Try more advanced problems to challenge yourself.";
- }else if(percent>=80){
-  advice="Very good work! You understand most of the material. Review your incorrect answers and practice similar questions.";
- }else if(percent>=60){
-  advice="Good start! Some concepts need more attention. Review the learning flowchart and recall cards, then retry the assessment.";
- }else{
-  advice="Let's strengthen your foundation. Start with the first steps of the learning flowchart, study all recall cards and try the quiz again.";
- }
-
- box.innerHTML=`
-  <h2>NEXUS AI Tutor</h2>
-  <p>Personal Learning Analysis • ${current}</p>
-
-  <div class="feedback">
-   <h3>Overall Performance</h3>
-   <div class="result">${percent}%</div>
-   <p>${advice}</p>
-  </div>
-
-  <div class="feedback">
-   <h3>Strengths</h3>
-   <p>You answered ${result.score} out of ${questions.length} questions correctly.</p>
-   <p>Your correct answers show which concepts you already understand.</p>
-  </div>
-
-  <div class="feedback">
-   <h3>Areas to Improve</h3>
-   ${wrong.length===0?
-    "<p>No mistakes! Keep progressing.</p>":
-    wrong.map(q=>`
-     <p><b>Topic:</b> ${q.q}</p>
-     <p><b>Explanation:</b> ${q.e}</p>
-    `).join("")
-   }
-  </div>
-
-  <div class="feedback">
-   <h3>Recommended Next Steps</h3>
-   <ol>
-    <li>Review the ${subjects[current].title} flowchart.</li>
-    <li>Practice the recall cards.</li>
-    <li>Review the explanations of incorrect answers.</li>
-    <li>Retake the quiz to measure your progress.</li>
-   </ol>
-  </div>
-
-  <button class="active" onclick="restartQuiz();switchTabDirect('quiz')">
-   Practice Again
-  </button>
- `;
-}
-
-// ==================================
-// 8. MASTERY PROGRESS
-// ==================================
-
-function updateMastery(){
- const history=getStored("nexusHistory",{});
- const results=Object.values(history);
-
- let average=69;
-
- if(results.length){
-  average=Math.round(
-   results.reduce((sum,r)=>sum+(r.score/r.total*100),0)/results.length
-  );
- }
-
- document.getElementById("masteryText").textContent=
-  average+" / 100%";
-
- document.getElementById("masteryBar").style.width=
-  average+"%";
-}
-
-function switchTabDirect(tab){
- currentTab=tab;
- document.querySelectorAll(".tabs button")
-  .forEach(b=>b.classList.remove("active"));
- const index={flow:0,cards:1,quiz:2,tutor:3}[tab];
- document.querySelectorAll(".tabs button")[index]
-  .classList.add("active");
- renderTab();
-}
-
-// ==================================
-// 9. REVIEWS AND LIKES
-// ==================================
-
-const defaultReviews=[
- {name:"Mukasan (CS & STEM)",
-  text:"Fast, lightweight, and genuinely useful for practicing algorithmic thinking on any phone.",
-  likes:0},
- {name:"Zauresh (Biology)",
-  text:"Breaking Cellular Respiration into 3 clear visual steps helps students understand concepts.",
-  likes:0},
- {name:"Dauren",
-  text:"Step-by-step math and physics breakdowns saved me before our assessment.",
-  likes:0},
- {name:"Dimash",
-  text:"Loads instantly even on weak mobile data. Recall cards are super helpful.",
-  likes:0}
-];
-
-let reviews=getStored("nexusReviews",defaultReviews);
-let liked=getStored("nexusLiked",{});
- 
+   <div class="wrap">
+     <header>
+       <div class="logo">Nexus AI <span id="sLogo">v2.0 • Interactive STEM Solver & ENT Sprint</span></div>
+       <button class="btn" onclick="togLang()">RU / EN</button>
+     </header>
+     <div class="stats">
+       <div class="sc"><div class="sn">5–15</div><div class="sl" id="sl1">Early Visitors</div></div>
+       <div class="sc"><div class="sn">5</div><div class="sl" id="sl2">Core Subjects</div></div>
+       <div class="sc"><div class="sn">15</div><div class="sl" id="sl3">Recall Cards</div></div>
+     </div>
+     <div class="prog">
+       <div class="pt"><span id="pLbl">Platform Readiness & Mastery</span><span id="pVal" style="color:var(--ok);">69 / 100%</span></div>
+       <div class="pb"><div class="pf" id="pFill"></div></div>
+     </div>
+     <div class="grid">
+       <div class="tc on" id="c0" onclick="goSubj(0)"><div class="tag" id="tg0">Mathematics</div><h4 id="tt0">Quadratic Functions</h4></div>
+       <div class="tc" id="c1" onclick="goSubj(1)"><div class="tag" id="tg1">Biology</div><h4 id="tt1">Cellular Respiration</h4></div>
+       <div class="tc" id="c2" onclick="goSubj(2)"><div class="tag" id="tg2">Computer Science</div><h4 id="tt2">Python Loops & Logic</h4></div>
+       <div class="tc" id="c3" onclick="goSubj(3)"><div class="tag" id="tg3">English</div><h4 id="tt3">Conditionals (0–3)</h4></div>
+       <div class="tc" id="c4" onclick="goSubj(4)"><div class="tag" id="tg4">Physics</div><h4 id="tt4">Newton's Laws</h4></div>
+     </div>
+     <div class="panel" id="box">
+       <div class="tabs">
+         <button class="tab on" id="tb0" onclick="goTab(0)">1. Flow</button>
+         <button class="tab" id="tb1" onclick="goTab(1)">2. Cards</button>
+         <button class="tab" id="tb2" onclick="goTab(2)">3. Solver</button>
+         <button class="tab" id="tb3" onclick="goTab(3)">4. 60s Sprint</button>
+         <button class="tab" id="tb4" onclick="goTab(4)">5. AI Tutor</button>
+       </div>
+       <div id="p0">
+         <div class="step"><div class="num">1</div><div><strong id="s1t"></strong><p id="s1d" style="color:var(--muted);font-size:0.85rem;"></p></div></div>
+         <div class="step"><div class="num">2</div><div><strong id="s2t"></strong><p id="s2d" style="color:var(--muted);font-size:0.85rem;"></p></div></div>
+         <div class="step"><div class="num">3</div><div><strong id="s3t"></strong><p id="s3d" style="color:var(--muted);font-size:0.85rem;"></p></div></div>
+       </div>
+       <div id="p1" class="hide">
+         <div class="fc" id="fcB" onclick="this.classList.toggle('open')">
+           <h4 id="fcQ"></h4><p class="ans" id="fcA"></p>
+           <small id="fcH" style="color:var(--accent);display:block;margin-top:8px;">Tap to flip</small>
+         </div>
+         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px;">
+           <span id="fcN" style="font-size:0.8rem;color:var(--muted);">1 / 3</span>
+           <button class="btn" id="nxB" onclick="nxtCard()">Next →</button>
+         </div>
+       </div>
+       <div id="p2" class="hide">
+         <strong id="slvT">Step-by-Step Formula Solver</strong>
+         <p id="slvSub" style="font-size:0.8rem;color:var(--muted);margin-top:2px;">Enter your own numbers to see full steps:</p>
+         <div class="row">
+           <input type="number" id="inA" value="1" placeholder="a or F(N)" />
+           <input type="number" id="inB" value="-5" placeholder="b or m(kg)" />
+           <input type="number" id="inC" value="6" placeholder="c (math)" />
+           <button class="btn" id="slvBtn" onclick="solveNow()">Solve</button>
+         </div>
+         <div class="box-in" id="slvOut"></div>
+       </div>
+       <div id="p3" class="hide">
+         <div style="display:flex;justify-content:space-between;align-items:center;">
+           <strong id="spT">60-Second ENT Sprint</strong>
+           <span id="spStat" style="color:var(--accent);font-weight:700;">⏱ 60s | Score: 0</span>
+         </div>
+         <button class="btn" style="margin-top:8px;width:100%;" id="spGo" onclick="startSp()">Start 60s Challenge</button>
+         <div id="spBox" class="hide" style="margin-top:10px;">
+           <h4 id="spQ" style="margin-bottom:6px;"></h4>
+           <button class="qo" id="so0" onclick="ansSp(0)"></button>
+           <button class="qo" id="so1" onclick="ansSp(1)"></button>
+           <button class="qo" id="so2" onclick="ansSp(2)"></button>
+         </div>
+       </div>
+       <div id="p4" class="hide">
+         <button class="btn" style="font-size:0.78rem;margin:0 4px 5px 0;" id="ai0" onclick="runAi(0)">💡 Simple</button>
+         <button class="btn" style="font-size:0.78rem;margin:0 4px 5px 0;" id="ai1" onclick="runAi(1)">📅 3-Day Plan</button>
+         <button class="btn" style="font-size:0.78rem;margin:0 4px 5px 0;" id="ai2" onclick="runAi(2)">⚠️ Exam Trap</button>
+         <div class="row"><input id="uIn" placeholder="Ask AI..." /><button class="btn" onclick="askAi()">Ask</button></div>
+         <div class="box-in" id="aiOut"></div>
+       </div>
+     </div>
+     <div class="rev">
+      
+      
