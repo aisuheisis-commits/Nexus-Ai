@@ -1,1 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus AI — Multi-Subject Visual STEM & Language Tutor</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #22c55e;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 18px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .logo { font-size: 1.55rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
+    .logo span { color: var(--muted); font-weight: 400; font-size: 0.88rem; display: block; }
+    .lang-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .badge { display: inline-block; background: var(--accent-soft); color: var(--accent); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 14px; }
+    .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .topic-card { background: var(--card); border: 1px solid var(--border); padding: 14px; border-radius: 12px; cursor: pointer; transition: 0.2s; }
+    .topic-card:hover, .topic-card.active { border-color: var(--accent); background: rgba(30, 41, 59, 0.9); transform: translateY(-2px); }
+    .topic-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+    .topic-card h3 { font-size: 0.98rem; margin-bottom: 3px; }
+    .topic-card p { font-size: 0.8rem; color: var(--muted); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; flex-wrap: wrap; }
+    .tab { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .tab.active { background: var(--accent); color: #0b1120; }
+    .flow-step { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; padding: 14px; background: rgba(11, 17, 32, 0.65); border-radius: 10px; border-left: 4px solid var(--accent); }
+    .step-num { background: var(--accent); color: #0b1120; font-weight: 800; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.85rem; }
+    .flashcard { background: rgba(11, 17, 32, 0.8); border: 1px solid var(--border); border-radius: 12px; padding: 32px 20px; text-align: center; cursor: pointer; min-height: 165px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .flashcard small { color: var(--accent); margin-top: 12px; font-size: 0.8rem; }
+    .quiz-opt { display: block; width: 100%; text-align: left; background: rgba(11, 17, 32, 0.65); color: var(--text); border: 1px solid var(--border); padding: 12px 16px; border-radius: 8px; margin-top: 10px; cursor: pointer; font-size: 0.95rem; }
+    .quiz-opt:hover { border-color: var(--accent); }
+    .quiz-opt.correct { border-color: var(--success); background: rgba(34, 197, 94, 0.15); }
+    .quiz-opt.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.15); }
+    .ai-box { background: rgba(11, 17, 32, 0.75); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .ai-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .preset-btn { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56,189,248,0.3); padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; }
+    .preset-btn:hover { background: var(--accent); color: #0b1120; }
+    .ai-input-row { display: flex; gap: 8px; margin-top: 10px; }
+    .ai-input { flex: 1; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 8px; font-size: 0.95rem; }
+    .ai-send { background: var(--accent); color: #0b1120; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .ai-reply { margin-top: 14px; padding: 14px; background: rgba(30, 41, 59, 0.8); border-radius: 10px; border-left: 3px solid var(--success); font-size: 0.93rem; white-space: pre-line; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 26px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Nexus AI <span>Visual STEM & Language Companion • Built for Low-Bandwidth Access</span></div>
+      <button class="lang-btn" onclick="toggleLang()">RU / EN</button>
+    </header>
 
+    <div class="badge" id="missionBadge">Astana Public School Initiative • 5 Core Subjects + AI Study Helper</div>
+    <div class="topics" id="topicList"></div>
+
+    <div class="panel">
+      <div class="tabs">
+        <button class="tab active" onclick="setTab('flow')" id="tabFlow">1. Visual Flowchart</button>
+        <button class="tab" onclick="setTab('cards')" id="tabCards">2. Recall Cards</button>
+        <button class="tab" onclick="setTab('quiz')" id="tabQuiz">3. Quick Check</button>
+        <button class="tab" onclick="setTab('ai')" id="tabAi">4. Nexus AI Tutor</button>
+      </div>
+      <div id="contentArea"></div>
+    </div>
+
+    <footer id="footerText">Nexus AI Prototype • Turning dense textbook chapters into simple visual steps without expensive tutors.</footer>
+  </div>
+
+  <script>
+    let lang = 'en';
+    let currentTopic = 0;
+    let currentTab = 'flow';
+    let cardIndex = 0;
+    let cardFlipped = false;
+    let aiResponse = "";
+
+    const data = {
+      en: {
+        mission: "Astana Public School Initiative • 5 Core Subjects + AI Study Helper",
+        tabs: ["1. Visual Flowchart", "2. Recall Cards", "3. Quick Check", "4. Nexus AI Tutor"],
+        flipHint: "Click card to flip",
+        nextCard: "Next Card →",
+        aiPlaceholder: "Ask Nexus AI to simplify a concept or build a 3-day study plan...",
+        aiBtn: "Ask AI",
+        presets: ["Explain like I'm 10", "3-Day Exam Plan", "Common Exam Mistake"],
+        footer: "Nexus AI Prototype • Turning dense textbook chapters into simple visual steps without expensive tutors.",
+        topics: [
+          {
+            subj: "Mathematics",
+            title: "Quadratic Functions",
+            sub: "Parabolas & Roots",
+            flow: [
+              { title: "Step 1: Standard Form (ax² + bx + c = 0)", desc: "Identify coefficients a, b, and c. If a > 0, the parabola opens upward; if a < 0, downward." },
+              { title: "Step 2: Discriminant Check (D = b² - 4ac)", desc: "D > 0 gives 2 real roots; D = 0 gives 1 vertex root; D < 0 means no real x-intercepts." },
+              { title: "Step 3: Vertex & Axis of Symmetry", desc: "Find x = -b / (2a), plug x back into the function to get y, and sketch the curve instantly." }
+            ],
+            cards: [
+              { q: "Formula for the x-coordinate of a parabola's vertex?", a: "x = -b / (2a)" },
+              { q: "What does D = 0 tell you about the graph?", a: "The parabola touches the x-axis at exactly one point (its vertex)." }
+            ],
+            quiz: { q: "If f(x) = -2x² + 4x + 1, which way does the parabola open?", opts: ["Upward", "Downward", "Sideways"], ans: 1 },
+            aiSimple: "Think of a quadratic function like throwing a ball into the air: 'a' controls gravity (pulling it down if negative), and the vertex is the highest peak the ball reaches before falling!",
+            aiPlan: "Day 1: Master Discriminant & factoring (10 problems).\nDay 2: Practice finding vertex coordinates & sketching graphs.\nDay 3: Solve 5 real-world word problems (area & projectile height).",
+            aiMistake: "Students often forget the minus sign in x = -b/(2a) when 'b' is already negative. Always write parentheses: -(-4)/(2a)."
+          },
+          {
+            subj: "Biology",
+            title: "Cellular Respiration",
+            sub: "ATP Energy Synthesis",
+            flow: [
+              { title: "Step 1: Glycolysis (Cytoplasm)", desc: "1 Glucose (6C) splits into 2 Pyruvate (3C). Net gain: 2 ATP + 2 NADH. Anaerobic (no O2 needed)." },
+              { title: "Step 2: Krebs Cycle (Mitochondrial Matrix)", desc: "Pyruvate becomes Acetyl-CoA, releasing CO2. Produces 2 ATP, 6 NADH, and 2 FADH2." },
+              { title: "Step 3: Electron Transport Chain (Inner Membrane)", desc: "NADH & FADH2 power ATP Synthase. Oxygen accepts electrons -> H2O. Yields ~32–34 ATP!" }
+            ],
+            cards: [
+              { q: "Where does Glycolysis happen?", a: "In the cytoplasm, outside the mitochondria." },
+              { q: "Final electron acceptor in the ETC?", a: "Oxygen (O2), forming water (H2O)." }
+            ],
+            quiz: { q: "Which stage generates the most ATP molecules?", opts: ["Glycolysis", "Krebs Cycle", "Electron Transport Chain"], ans: 2 },
+            aiSimple: "Your cells are like tiny power plants: Glycolysis breaks food into small fuel pieces, the Krebs Cycle charges battery carriers (NADH), and the Electron Transport Chain cashes them in for ~34 ATP energy coins!",
+    
