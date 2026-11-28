@@ -3,78 +3,415 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexus AI</title>
+  <title>Nexus AI — Astana Student App</title>
   <style>
-    :root { --bg:#0b1120; --c:#1e293b; --a:#38bdf8; --t:#f8fafc; --m:#94a3b8; --ok:#22c55e; --g:#fbbf24; --b:#334155; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:sans-serif; }
-    body { background:var(--bg); color:var(--t); padding:14px; line-height:1.45; }
-    .w { max-width:760px; margin:0 auto; }
-    header { display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--b); margin-bottom:12px; }
-    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
-    .sc { background:var(--c); border:1px solid var(--b); border-radius:10px; padding:8px; text-align:center; }
-    .sn { font-size:1.2rem; font-weight:800; color:var(--a); }
-    .sl { font-size:0.7rem; color:var(--m); }
-    .prog { background:var(--c); border:1px solid var(--b); border-radius:10px; padding:8px 12px; margin-bottom:12px; }
-    .pb { height:8px; background:var(--bg); border-radius:6px; overflow:hidden; margin-top:4px; }
-    .pf { height:100%; width:69%; background:var(--ok); }
-    input[name="t"] { display:none; }
-    .nav { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
-    .nb { background:var(--c); color:var(--m); border:1px solid var(--b); padding:9px 4px; border-radius:9px; font-weight:700; font-size:0.75rem; text-align:center; cursor:pointer; display:block; }
-    #r1:checked ~ .nav label[for="r1"], #r2:checked ~ .nav label[for="r2"], #r3:checked ~ .nav label[for="r3"], #r4:checked ~ .nav label[for="r4"] { background:var(--a); color:#0b1120; border-color:var(--a); }
-    .view { display:none; }
-    #r1:checked ~ #v1, #r2:checked ~ #v2, #r3:checked ~ #v3, #r4:checked ~ #v4 { display:block; }
-    .card { background:var(--c); border:1px solid var(--b); border-radius:11px; padding:12px; margin-bottom:10px; }
-    .tag { font-size:0.68rem; color:var(--a); font-weight:700; text-transform:uppercase; }
-    .st { font-size:0.84rem; color:var(--m); margin-top:4px; }
-    .ri { background:var(--c); border:1px solid var(--b); border-radius:10px; padding:10px; margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; font-size:0.83rem; }
-    .ri.tch { border-left:3px solid var(--g); }
-    .rm { font-size:0.72rem; font-weight:700; color:var(--a); margin-bottom:2px; }
-    .ri.tch .rm { color:var(--g); }
-    .lk { background:rgba(56,189,248,0.12); color:var(--t); border:1px solid var(--b); padding:5px 8px; border-radius:7px; font-size:0.76rem; cursor:pointer; height:fit-content; }
-    .row { display:flex; gap:6px; margin-bottom:10px; }
-    .inp { flex:1; min-width:50px; background:var(--bg); border:1px solid var(--b); color:var(--t); padding:8px; border-radius:7px; }
-    .btn { background:var(--a); color:#0b1120; border:none; padding:8px 14px; border-radius:7px; font-weight:700; cursor:pointer; }
-    .qo { display:block; width:100%; text-align:left; background:var(--bg); color:var(--t); border:1px solid var(--b); padding:9px; border-radius:7px; margin-top:6px; cursor:pointer; }
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-hover: #18233c;
+      --border: #23304d;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.18);
+      --green: #22c55e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .live-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Progress Box */
+    .progress-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .progress-top span:last-child {
+      color: var(--green);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 78%;
+      background: linear-gradient(90deg, #22c55e, #38bdf8);
+      border-radius: 999px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    /* Content Sections */
+    .section {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .card-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .card p, .card li {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .card ul {
+      padding-left: 16px;
+    }
+
+    /* Solver Inputs */
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .input-row input {
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .action-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* Quiz Styling */
+    .quiz-q {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-q:last-of-type {
+      border-bottom: none;
+      margin-bottom: 6px;
+    }
+
+    .quiz-q p {
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .grade-result {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--accent);
+      text-align: center;
+      display: none;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green);
+      margin: 4px 0;
+    }
+
+    /* Reviews Styling */
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .like-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .like-btn.liked {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
   </style>
-  <script>
-    function lk(b){ var n=parseInt(b.innerText.replace(/\D/g,''))||1; b.innerText='❤️ '+(n+1); b.style.borderColor='#f43f5e'; }
-    function addRv(){ var v=document.getElementById('rvIn').value.trim(); if(!v)return; var d=document.createElement('div'); d.className='ri'; d.innerHTML='<div><div class="rm">New Student Comment</div>"'+v+'"</div><button class="lk" onclick="lk(this)">❤️ 1</button>'; document.getElementById('rvL').prepend(d); document.getElementById('rvIn').value=''; var c=document.getElementById('rcnt'); c.innerText=(+c.innerText+1); }
-    function slv(){ var a=+document.getElementById('qa').value,b=+document.getElementById('qb').value,c=+document.getElementById('qc').value,D=b*b-4*a*c; document.getElementById('qout').innerText=D>=0?'D = '+D+' | x₁ = '+((-b+Math.sqrt(D))/(2*a)).toFixed(2)+', x₂ = '+((-b-Math.sqrt(D))/(2*a)).toFixed(2):'D = '+D+' (No real roots)'; }
-    function slvP(){ var f=+document.getElementById('pf').value,m=+document.getElementById('pm').value||1; document.getElementById('pout').innerText='F = '+f+' N, m = '+m+' kg → a = '+(f/m).toFixed(2)+' m/s²'; }
-    var qs=[['Where is ~34 ATP produced?','Glycolysis','Electron Transport Chain','Krebs Cycle',1],['range(3) in Python outputs:','1, 2, 3','0, 1, 2','0, 1, 2, 3',1],['F=20 N, m=4 kg → a = ?','5 m/s²','80 m/s²','16 m/s²',0]], qi=0, sc=0, tm=60, iv=null;
-    function goSp(){ sc=0; tm=60; qi=0; document.getElementById('spb').style.display='block'; ld(); if(iv)clearInterval(iv); iv=setInterval(function(){ tm--; document.getElementById('spt').innerText='⏱ '+tm+'s | Score: '+sc; if(tm<=0)clearInterval(iv); },1000); }
-    function ld(){ var x=qs[qi%3]; document.getElementById('spq').innerText=x; for(var i=0;i<3;i++) document.getElementById('o'+i).innerText=x[i+1]; }
-    function chk(i){ if(i===qs[qi%3]) sc++; qi++; document.getElementById('spt').innerText='⏱ '+tm+'s | Score: '+sc; ld(); }
-  </script>
 </head>
 <body>
-<div class="w">
-  <header><div style="font-size:1.35rem;font-weight:800;color:var(--a);">Nexus AI <span style="font-size:0.75rem;color:var(--m);font-weight:400;">Astana Student App</span></div><span style="font-size:0.75rem;color:var(--ok);font-weight:700;">● Live EN</span></header>
-  <div class="stats"><div class="sc"><div class="sn">5–15</div><div class="sl">Visitors</div></div><div class="sc"><div class="sn">5</div><div class="sl">Subjects</div></div><div class="sc"><div class="sn" id="rcnt">10</div><div class="sl">Reviews</div></div></div>
-  <div class="prog"><div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:600;"><span>Platform Readiness & Mastery</span><span style="color:var(--ok);">69 / 100%</span></div><div class="pb"><div class="pf"></div></div></div>
 
-  <input type="radio" name="t" id="r1" checked><input type="radio" name="t" id="r2"><input type="radio" name="t" id="r3"><input type="radio" name="t" id="r4">
-  <div class="nav"><label class="nb" for="r1">1. Flows</label><label class="nb" for="r2">2. Solver</label><label class="nb" for="r3">3. 60s Sprint</label><label class="nb" for="r4">4. Reviews (10)</label></div>
-
-  <div class="view" id="v1">
-    <div class="card"><div class="tag">Mathematics • Algebra</div><h4>Quadratic Functions (ax² + bx + c = 0)</h4><p class="st">1) Discriminant D = b² - 4ac (D&gt;0: 2 roots, D=0: 1 root, D&lt;0: none).<br>2) Vertex: x = -b / (2a). Opens upward if a&gt;0, downward if a&lt;0.</p></div>
-    <div class="card"><div class="tag">Biology • Cellular Respiration</div><h4>ATP Energy Synthesis (3 Stages)</h4><p class="st">1) Glycolysis (cytoplasm): 2 ATP + 2 NADH without O2.<br>2) Krebs Cycle (matrix): 2 ATP + 6 NADH + 2 FADH2.<br>3) Electron Transport Chain (cristae): O2 → H2O, yields ~34 ATP!</p></div>
-    <div class="card"><div class="tag">Computer Science • Python</div><h4>Loops (for / while) & Conditionals</h4><p class="st">1) for: iterates over sequences & range(n). 2) while: runs until condition is met.<br>3) break exits loop immediately; continue skips to next iteration.</p></div>
-    <div class="card"><div class="tag">English • Grammar</div><h4>Conditionals (0, 1, 2, 3)</h4><p class="st">1st (real future): If + Present, will + V1.<br>2nd (unreal present): If + Past Simple, would + V1.<br>3rd (past regrets): If + Past Perfect, would have + V3.</p></div>
-    <div class="card"><div class="tag">Physics • Classical Mechanics</div><h4>Newton's Laws of Motion (F = m · a)</h4><p class="st">1) Inertia: constant velocity when net force = 0. 2) Acceleration a = F / m.<br>3) Action & reaction forces always act on TWO DIFFERENT objects.</p></div>
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">
+      <h1>Nexus AI</h1>
+      <span>Astana • Lyceum #66</span>
+    </div>
+    <div class="live-badge">● Live EN</div>
   </div>
 
-  <div class="view" id="v2">
-    <div class="card"><h4>Quadratic Step-by-Step Solver: ax² + bx + c = 0</h4><div class="row" style="margin-top:8px;"><input class="inp" type="number" id="qa" value="1" /><input class="inp" type="number" id="qb" value="-5" /><input class="inp" type="number" id="qc" value="6" /><button class="btn" onclick="slv()">Solve</button></div><div id="qout" style="margin-top:8px;font-size:0.86rem;color:var(--ok);">D = 1 | Vertex X = 2.5 | Roots: x₁ = 3, x₂ = 2</div></div>
-    <div class="card"><h4>Physics 2nd Law Calculator (a = F / m)</h4><div class="row" style="margin-top:8px;"><input class="inp" type="number" id="pf" value="20" /><input class="inp" type="number" id="pm" value="4" /><button class="btn" onclick="slvP()">Calc</button></div><div id="pout" style="margin-top:8px;font-size:0.86rem;color:var(--ok);">Force F = 20 N, Mass m = 4 kg → Acceleration a = 5.00 m/s²</div></div>
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">5–15</div>
+      <div class="stat-label">Visitors</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Subjects</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">10</div>
+      <div class="stat-label">Reviews</div>
+    </div>
   </div>
 
-  <div class="view" id="v3">
-    <div class="card"><div style="display:flex;justify-content:space-between;"><strong>60-Second STEM & English Sprint</strong><span id="spt" style="color:var(--a);font-weight:700;">⏱ 60s | Score: 0</span></div><button class="btn" style="width:100%;margin-top:8px;" onclick="goSp()">Start Challenge</button><div id="spb" style="display:none;margin-top:10px;"><p id="spq" style="font-weight:700;"></p><button class="qo" id="o0" onclick="chk(0)"></button><button class="qo" id="o1" onclick="chk(1)"></button><button class="qo" id="o2" onclick="chk(2)"></button></div></div>
+  <!-- Readiness -->
+  <div class="progress-box">
+    <div class="progress-top">
+      <span>Platform Readiness & Mastery</span>
+      <span>78 / 100%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
   </div>
 
-  <div class="view" id="v4">
-    <div class="row"><input class="inp" id="rvIn" placeholder="Write a comment or feedback..." /><button class="btn" onclick="addRv()">Post</button></div>
-    <div id="rvL">
-      <div class="ri tch"><div><div class="rm">★ CS Teacher • Mukasan</div>"Fast, lightweight, and genuinely useful for practicing algorithmic logic on any smartphone."</div><button class="lk" onclick="lk(this)">❤️ 9</button></div>
-      
+  <!-- Navigation Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('flows', this)">1. Flows</button>
+    <button class="tab-btn" onclick="switchTab('solver', this)">2. Solver</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">3. Quiz (5)</button>
+    <button class="tab-btn" onclick="switchTab('reviews', this)">4. Reviews</button>
+  </div>
+
+  <!-- TAB 1: FLOWS -->
+  <div id="flows" class="section active">
+    <div class="card">
+      <div class="card-tag">Mathematics • Algebra</div>
+      <h3>Quadratic Functions (ax² + bx + c = 0)</h3>
+      <ul>
+        <li><strong>Discriminant:</strong> D = b² - 4ac (D &gt; 0: 2 roots, D = 0: 1 root, D &lt; 0: none).</li>
+        <li><strong>Vertex:</strong> x = -b / (2a). Opens upward if a &gt; 0, downward if a &lt; 0.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Biology • Cellular Respiration</div>
+      <h3>ATP Energy Synthesis (3 Stages)</h3>
+      <ul>
+        <li><strong>1) Glycolysis (cytoplasm):</strong> 2 ATP + 2 NADH without O₂.</li>
+        <li><strong>2) Krebs Cycle (matrix):</strong> 2 ATP + 6 NADH + 2 FADH₂.</li>
+        <li><strong>3) Electron Transport Chain (cristae):</strong> O₂ → H₂O, yields ~34 ATP.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Computer Science • Python</div>
+      <h3>Loops (for / while) & Conditionals</h3>
+      <ul>
+        <li><strong>for:</strong> iterates over sequences &amp; range(n).</li>
+        <li><strong>while:</strong> runs while condition is True.</li>
+        <li><strong>break / continue:</strong> exits loop or skips current iteration.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 2: SOLVER -->
+  <div id="solver" class="section">
+    <div class="card">
+      <div class="card-tag">Instant Math Helper</div>
+      <h3>Quadratic Equation Solver</h3>
+      <p>Enter coefficients for <strong>ax² + bx + c = 0</strong>:</p>
+      <div class="input-row">
+        <input type="number" id="coefA" placeholder="a (e.g. 1)" value="1" />
+        <input type="number" id="coefB" placeholder="b (e.g. -5)" value="-5" />
+        <input type="number" id="coefC" placeholder="c (e.g. 6)" value="6" />
+      </div>
+      <button class="action-btn" onclick="solveQuadratic()">Solve Step-by-Step</button>
+      <div id="solver-output" style="margin-top: 12px; font-size: 13px; color: #e2e8f0;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: QUIZ (5-POINT SCHOOL SCALE) -->
+  <div id="quiz" class="section">
+    <div class="card">
+      <div class="card-tag">School-Lyceum №66 Grading Scale (1–5)</div>
+      <h3>5-Question Quick Mastery Quiz</h3>
+
+      <div class="quiz-q">
+        <p>1. Where does Glycolysis occur in a eukaryotic cell?</p>
+        <label class="option-label"><input type="radio" name="q1" value="1" /> Cytoplasm</label>
+        
