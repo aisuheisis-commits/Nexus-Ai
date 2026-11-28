@@ -1,139 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-   <meta charset="UTF-8" />
-   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>Nexus AI v2.1</title>
-   <style>
-     :root { --bg:#0b1120; --card:#1e293b; --accent:#38bdf8; --text:#f8fafc; --muted:#94a3b8; --ok:#22c55e; --gold:#fbbf24; --b:#334155; }
-     * { box-sizing:border-box; margin:0; padding:0; font-family:sans-serif; }
-     html { scroll-behavior:smooth; }
-     body { background:var(--bg); color:var(--text); line-height:1.45; padding:14px; }
-     .wrap { max-width:860px; margin:0 auto; }
-     header { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--b); margin-bottom:12px; }
-     .logo { font-size:1.4rem; font-weight:800; color:var(--accent); }
-     .logo span { color:var(--muted); font-weight:400; font-size:0.78rem; display:block; }
-     .btn { background:var(--card); color:var(--text); border:1px solid var(--accent); padding:7px 11px; border-radius:8px; font-weight:700; cursor:pointer; }
-     .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:11px; }
-     .sc { background:var(--card); border:1px solid var(--b); border-radius:9px; padding:8px; text-align:center; }
-     .sn { font-size:1.2rem; font-weight:800; color:var(--accent); }
-     .sl { font-size:0.7rem; color:var(--muted); }
-     .prog { background:var(--card); border:1px solid var(--b); border-radius:9px; padding:8px 11px; margin-bottom:12px; }
-     .pt { display:flex; justify-content:space-between; font-size:0.78rem; font-weight:600; margin-bottom:4px; }
-     .pb { height:8px; background:var(--bg); border-radius:6px; overflow:hidden; }
-     .pf { height:100%; width:69%; background:var(--ok); }
-     .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:7px; margin-bottom:12px; }
-     .tc { background:var(--card); border:1px solid var(--b); padding:10px; border-radius:9px; cursor:pointer; }
-     .tc.on { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
-     .tag { font-size:0.66rem; text-transform:uppercase; color:var(--accent); font-weight:700; }
-     .panel { background:var(--card); border:1px solid var(--b); border-radius:11px; padding:13px; margin-bottom:14px; }
-     .tabs { display:flex; gap:5px; margin-bottom:11px; flex-wrap:wrap; }
-     .tab { background:rgba(11,17,32,0.6); color:var(--muted); border:1px solid var(--b); padding:6px 9px; border-radius:7px; font-weight:600; font-size:0.78rem; cursor:pointer; }
-     .tab.on { background:var(--accent); color:#0b1120; border-color:var(--accent); }
-     .step { display:flex; gap:8px; margin-bottom:8px; padding:10px; background:rgba(11,17,32,0.7); border-radius:8px; border-left:3px solid var(--accent); }
-     .num { background:var(--accent); color:#0b1120; font-weight:800; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.75rem; }
-     .fc { background:rgba(11,17,32,0.85); border:1px solid var(--b); border-radius:9px; padding:20px 12px; text-align:center; cursor:pointer; }
-     .ans { color:var(--ok); margin-top:8px; font-weight:600; display:none; }
-     .fc.open .ans { display:block; }
-     .qo { display:block; width:100%; text-align:left; background:rgba(11,17,32,0.7); color:var(--text); border:1px solid var(--b); padding:9px; border-radius:7px; margin-top:6px; cursor:pointer; }
-     .qo.ok { border-color:var(--ok); background:rgba(34,197,94,0.2); }
-     .qo.no { border-color:#ef4444; background:rgba(239,68,68,0.2); }
-     .box-in { background:rgba(11,17,32,0.8); border:1px solid var(--b); border-radius:8px; padding:10px; margin-top:9px; font-size:0.85rem; white-space:pre-line; }
-     .row { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
-     input { flex:1; min-width:65px; background:var(--bg); border:1px solid var(--b); color:var(--text); padding:8px; border-radius:7px; }
-     .rev { background:var(--card); border:1px solid var(--b); border-radius:11px; padding:13px; }
-     .ri { background:rgba(11,17,32,0.7); border:1px solid var(--b); border-radius:8px; padding:9px; margin-top:7px; font-size:0.82rem; display:flex; justify-content:space-between; align-items:flex-start; gap:7px; }
-     .ri.t { border-left:3px solid var(--gold); }
-     .rm { color:var(--accent); font-size:0.71rem; font-weight:700; margin-bottom:2px; }
-     .ri.t .rm { color:var(--gold); }
-     .lk { background:rgba(56,189,248,0.12); color:var(--text); border:1px solid var(--b); padding:4px 8px; border-radius:6px; font-size:0.75rem; cursor:pointer; white-space:nowrap; }
-     .lk.liked { border-color:#f43f5e; color:#f43f5e; }
-     .hide { display:none; }
-   </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus AI — App</title>
+  <style>
+    :root { --bg:#0b1120; --c:#1e293b; --a:#38bdf8; --t:#f8fafc; --m:#94a3b8; --ok:#22c55e; --g:#fbbf24; --b:#334155; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:sans-serif; }
+    body { background:var(--bg); color:var(--t); padding:14px; line-height:1.45; }
+    .w { max-width:780px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--b); margin-bottom:12px; }
+    .logo { font-size:1.35rem; font-weight:800; color:var(--a); }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
+    .sc { background:var(--c); border:1px solid var(--b); border-radius:10px; padding:8px; text-align:center; }
+    .sn { font-size:1.2rem; font-weight:800; color:var(--a); }
+    .sl { font-size:0.7rem; color:var(--m); }
+    .prog { background:var(--c); border:1px solid var(--b); border-radius:10px; padding:8px 12px; margin-bottom:12px; }
+    .pb { height:8px; background:var(--bg); border-radius:6px; overflow:hidden; margin-top:4px; }
+    .pf { height:100%; width:69%; background:var(--ok); }
+    .nav { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
+    .nb { background:var(--c); color:var(--m); border:1px solid var(--b); padding:9px 4px; border-radius:9px; font-weight:700; font-size:0.76rem; cursor:pointer; }
+    .nb.on { background:var(--a); color:#0b1120; border-color:var(--a); }
+    .card { background:var(--c); border:1px solid var(--b); border-radius:11px; padding:12px; margin-bottom:10px; }
+    .tag { font-size:0.68rem; color:var(--a); font-weight:700; text-transform:uppercase; }
+    .st { font-size:0.84rem; color:var(--m); margin-top:4px; }
+    .ri { background:var(--c); border:1px solid var(--b); border-radius:10px; padding:10px; margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; font-size:0.83rem; }
+    .ri.tch { border-left:3px solid var(--g); }
+    .rm { font-size:0.72rem; font-weight:700; color:var(--a); margin-bottom:2px; }
+    .ri.tch .rm { color:var(--g); }
+    .lk { background:rgba(56,189,248,0.12); color:var(--t); border:1px solid var(--b); padding:5px 8px; border-radius:7px; font-size:0.76rem; cursor:pointer; height:fit-content; }
+    .row { display:flex; gap:6px; margin-top:8px; }
+    input { flex:1; min-width:50px; background:var(--bg); border:1px solid var(--b); color:var(--t); padding:8px; border-radius:7px; }
+    .btn { background:var(--a); color:#0b1120; border:none; padding:8px 14px; border-radius:7px; font-weight:700; cursor:pointer; }
+    .qo { display:block; width:100%; text-align:left; background:var(--bg); color:var(--t); border:1px solid var(--b); padding:9px; border-radius:7px; margin-top:6px; cursor:pointer; }
+    .hide { display:none; }
+  </style>
 </head>
 <body>
-   <div class="wrap">
-     <header>
-       <div class="logo">Nexus AI <span id="sLogo">v2.1 • Interactive STEM Solver & ENT Sprint</span></div>
-       <button class="btn" onclick="togLang()">RU / EN</button>
-     </header>
-     <div class="stats">
-       <div class="sc"><div class="sn">5–15</div><div class="sl" id="sl1">Early Visitors</div></div>
-       <div class="sc"><div class="sn">5</div><div class="sl" id="sl2">Core Subjects</div></div>
-       <div class="sc"><div class="sn">15</div><div class="sl" id="sl3">Recall Cards</div></div>
-     </div>
-     <div class="prog">
-       <div class="pt"><span id="pLbl">Platform Readiness & Mastery</span><span style="color:var(--ok);">69 / 100%</span></div>
-       <div class="pb"><div class="pf"></div></div>
-     </div>
-     <div class="grid">
-       <div class="tc on" id="c0" onclick="goSubj(0)"><div class="tag" id="tg0">Mathematics</div><h4 id="tt0">Quadratic Functions</h4></div>
-       <div class="tc" id="c1" onclick="goSubj(1)"><div class="tag" id="tg1">Biology</div><h4 id="tt1">Cellular Respiration</h4></div>
-       <div class="tc" id="c2" onclick="goSubj(2)"><div class="tag" id="tg2">Computer Science</div><h4 id="tt2">Python Loops & Logic</h4></div>
-       <div class="tc" id="c3" onclick="goSubj(3)"><div class="tag" id="tg3">English</div><h4 id="tt3">Conditionals (0–3)</h4></div>
-       <div class="tc" id="c4" onclick="goSubj(4)"><div class="tag" id="tg4">Physics</div><h4 id="tt4">Newton's Laws</h4></div>
-     </div>
-     <div class="panel" id="box">
-       <div class="tabs">
-         <button class="tab on" id="tb0" onclick="goTab(0)">1. Flow</button>
-         <button class="tab" id="tb1" onclick="goTab(1)">2. Cards</button>
-         <button class="tab" id="tb2" onclick="goTab(2)">3. Solver</button>
-         <button class="tab" id="tb3" onclick="goTab(3)">4. 60s Sprint</button>
-         <button class="tab" id="tb4" onclick="goTab(4)">5. AI Tutor</button>
-       </div>
-       <div id="p0">
-         <div class="step"><div class="num">1</div><div><strong id="s1t"></strong><p id="s1d" style="color:var(--muted);font-size:0.83rem;"></p></div></div>
-         <div class="step"><div class="num">2</div><div><strong id="s2t"></strong><p id="s2d" style="color:var(--muted);font-size:0.83rem;"></p></div></div>
-         <div class="step"><div class="num">3</div><div><strong id="s3t"></strong><p id="s3d" style="color:var(--muted);font-size:0.83rem;"></p></div></div>
-       </div>
-       <div id="p1" class="hide">
-         <div class="fc" id="fcB" onclick="this.classList.toggle('open')">
-           <h4 id="fcQ"></h4><p class="ans" id="fcA"></p>
-           <small id="fcH" style="color:var(--accent);display:block;margin-top:7px;">Tap to flip</small>
-         </div>
-         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-           <span id="fcN" style="font-size:0.78rem;color:var(--muted);">1 / 3</span>
-           <button class="btn" id="nxB" onclick="nxtCard()">Next →</button>
-         </div>
-       </div>
-       <div id="p2" class="hide">
-         <strong id="slvT">Step-by-Step Solver</strong>
-         <div class="row">
-           <input type="number" id="inA" value="1" />
-           <input type="number" id="inB" value="-5" />
-           <input type="number" id="inC" value="6" />
-           <button class="btn" id="slvBtn" onclick="solveNow()">Solve</button>
-         </div>
-         <div class="box-in" id="slvOut"></div>
-       </div>
-       <div id="p3" class="hide">
-         <div style="display:flex;justify-content:space-between;align-items:center;">
-           <strong id="spT">60-Second ENT Sprint</strong>
-           <span id="spStat" style="color:var(--accent);font-weight:700;">⏱ 60s | 0</span>
-         </div>
-         <button class="btn" style="margin-top:7px;width:100%;" id="spGo" onclick="startSp()">Start 60s Challenge</button>
-         <div id="spBox" class="hide" style="margin-top:9px;">
-           <h4 id="spQ" style="margin-bottom:5px;"></h4>
-           <button class="qo" id="so0" onclick="ansSp(0)"></button>
-           <button class="qo" id="so1" onclick="ansSp(1)"></button>
-           <button class="qo" id="so2" onclick="ansSp(2)"></button>
-         </div>
-       </div>
-       <div id="p4" class="hide">
-         <button class="btn" style="font-size:0.75rem;margin:0 4px 5px 0;" onclick="runAi(0)">💡 Simple</button>
-         <button class="btn" style="font-size:0.75rem;margin:0 4px 5px 0;" onclick="runAi(1)">📅 3-Day Plan</button>
-         <button class="btn" style="font-size:0.75rem;margin:0 4px 5px 0;" onclick="runAi(2)">⚠️ Exam Trap</button>
-         <div class="row"><input id="uIn" placeholder="Ask AI..." /><button class="btn" onclick="askAi()">Ask</button></div>
-         <div class="box-in" id="aiOut"></div>
-       </div>
-     </div>
-     <div class="rev">
-       <h4 id="rvT">Teachers (3) & Classmates (7) Reviews</h4>
-       <div class="row"><input id="rvIn" placeholder="Add review..." /><button class="btn" onclick="addRv()">Post</button></div>
-       <div id="rvL"></div>
-     </div>
-   </div>
-   <script>
-     var cur=0, ru=false, ci=0, spTime=60, spPts=0, spIdx=0, spTimer=null;
-     var DB = [
-   
+<div class="w">
+  <header>
+    <div class="logo">Nexus AI <span style="font-size:0.75rem;color:var(--m);font-weight:400;">Astana Student App</span></div>
+    <span style="font-size:0.75rem;color:var(--ok);font-weight:700;">● Live</span>
+  </header>
+
+  <div class="stats">
+    <div class="sc"><div class="sn">5–15</div><div class="sl">Посетителей</div></div>
+    <div class="sc"><div class="sn">5</div><div class="sl">Предметов</div></div>
+    <div class="sc"><div class="sn">10</div><div class="sl">Отзывов</div></div>
+  </div>
+
+  <div class="prog">
+    <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:600;"><span>Готовность платформы</span><span style="color:var(--ok);">69 / 100%</span></div>
+    <div class="pb"><div class="pf"></div></div>
+  </div>
+
+  <div class="nav">
+    <button class="nb on" id="b0" onclick="tab(0)">1. Схемы</button>
+    <button class="nb" id="b1" onclick="tab(1)">2. Решатель</button>
+    <button class="nb" id="b2" onclick="tab(2)">3. Спринт 60с</button>
+    <button class="nb" id="b3" onclick="tab(3)">4. Отзывы (10)</button>
+  </div>
+
+  <div id="v0">
+    <div class="card"><div class="tag">Математика • Quadratic Functions</div><h4>Квадратичная функция (ax² + bx + c = 0)</h4><p class="st">1) Дискриминант D = b² - 4ac (D>0 — 2 корня, D=0 — 1 корень).<br>2) Вершина параболы: x = -b / (2a). При a>0 ветви вверх, при a<0 вниз.</p></div>
+    <div class="card"><div class="tag">Биология • Cellular Respiration</div><h4>Клеточное дыхание (Синтез АТФ)</h4><p class="st">1) Гликолиз (цитоплазма): 2 АТФ + 2 НАДН без O2.<br>2) Цикл Кребса (матрикс): 2 АТФ + 6 НАДН + 2 ФАДН2.<br>3) ЭТЦ (кристы): O2 → H2O, выход ~34 АТФ!</p></div>
+    <div class="card"><div class="tag">Информатика • Python Logic</div><h4>Циклы for / while и условия</h4><p class="st">1) for — перебор списков и range(n). 2) while — работает пока верно условие.<br>3) break — выход из цикла, continue — переход к следующему шагу.</p></div>
+    <div class="card"><div class="tag">Английский • Conditionals 0–3</div><h4>Условные предложения</h4><p class="st">1st (реальность): If + Present, will + V1.<br>2nd (мечты): If + Past Simple, would + V1.<br>3rd (прошлое): If + Past Perfect, would have + V3.</p></div>
+    <div class="card"><div class="tag">Физика • Newton's Laws</div><h4>Законы Ньютона (F = m · a)</h4><p class="st">1) Инерция: при F=0 скорость постоянна. 2) Ускорение a = F / m.<br>3) Действие и противодействие приложены к РАЗНЫМ телам.</p></div>
+  </div>
+
+  <div id="v1" class="hide">
+    <div class="card">
+      <h4>Пошаговый решатель: ax² + bx + c = 0</h4>
+      <div class="row"><input type="number" id="qa" value="1" /><input type="number" id="qb" value="-5" /><input type="number" id="qc" value="6" /><button class="btn" onclick="slv()">Решить</button></div>
+      <div id="qout" style="margin-top:10px;font-size:0.86rem;color:var(--ok);white-space:pre-line;">D = 1 | Вершина X = 2.5 | Корни: x₁ = 3, x₂ = 2</div>
+    </div>
+    <div class="card">
+      <h4>Физика: 2-й закон Ньютона (a = F / m)</h4>
+      <div class="row"><input type="number" id="pf" value="20" /><input type="number" id="pm" value="4" /><button class="btn" onclick="slvP()">Считать</button></div>
+      <div id="pout" style="margin-top:10px;font-size:0.86rem;color:var(--ok);">Сила F = 20 Н, масса m = 4 кг → Ускорение a = 5.0 м/с²</div>
+    </div>
+  </div>
+
+  <div id="v2" class="hide">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;"><strong>Спринт ЕНТ (60 сек)</strong><span id="spt" style="color:var(--a);font-weight:700;">⏱ 60s | Счёт: 0</span></div>
+      <button class="btn" style="width:100%;margin-top:8px;" onclick="goSp()">Начать тест</button>
+      <div id="spb" class="hide" style="margin-top:10px;">
+        <p id="spq" style="font-weight:700;"></p>
+        <button class="qo" id="o0" onclick="chk(0)"></button>
+        <button class="qo" id="o1" onclick="chk(1)"></button>
+        <button class="qo" id="o2" onclick="chk(2)"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="v3" class="hide">
+    <div class="ri tch"><div><div class="rm">★ Учитель информатики • Мукасан</div>«Лёгкий и быстрый интерфейс, помогает ученикам тренировать алгоритмы прямо со смартфона.»</div><button class="lk" onclick="lk(this)">❤️ 9</button></div>
+    <div class="ri tch"><div><div class="rm">★ Учитель биологии • Зауреш</div>«Разбор клеточного дыхания на 3 наглядных шага помогает ученикам понять суть перед СОР.»</div><button class="lk" onclick="lk(this)">❤️ 8</button></div>
+    <div class="ri tch"><div><div class="rm">★ Учитель английского • Айгуль</div>«Чёткие схемы по Conditionals помогают быстрее запомнить правила и не путать времена.»</div><button class="lk" onclick="lk(this)">❤️ 7</button></div>
+    <div class="ri"><div><div class="rm">Одноклассник • Арман</div>«Пошаговый решатель уравнений реально выручил с домашкой по алгебре!»</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
+    <div class="ri"><div><div class="rm">Одноклассник • Мансур</div>«Спринт ЕНТ на 60 секунд затягивает, проверил себя по всем 5 предметам.»</div><button class="lk" onclick="lk(this)">❤️ 6</button></div>
+    <div class="ri"><div><div class="rm">Одноклассник • Алядир</div>«Грузится мгновенно даже при слабом мобильном интернете без лагов.»</div><button class="lk" onclick="lk(this)">❤️ 4</button></div>
+    <div class="ri"><div><div class="rm">Одноклассник • Димаш</div>«Удобно быстро повторить формулы по физике и биологии на перемене.»</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
+    <div class="ri"><div><div class="rm">Одноклассник • Даурен</div>«Объяснения намного понятнее, чем длинные параграфы в учебнике.»</div><button class="lk" onclick="lk(this)">❤️ 4</button></div>
+    <div class="ri"><div><div class="rm">Одноклассник • Омирзах</div>«Классный дизайн как в настоящем приложении, всё нажимается с первого раза.»</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
+    <div class="ri"><div><div class="rm">Одноклассник • Чингиз</div>«Отличный помощник для подготовки к СОР и СОЧ для всего нашего класса!»</div><button class="lk" onclick="lk(this)">❤️ 7</button></div>
+  </div>
+</div>
+<script>
+  function tab(n){ for(var i=0;i<4;i++){ document.getElementById('v'+i).className=(i===n)?'':'hide'; document.getElementById('b'+i).className=(i===n)?'nb on':'nb'; } }
+  function lk(b){ var n=parseInt(b.innerText.replace(/\D/g,''))||1; b.innerText='❤️ '+(n+1); b.style.borderColor='#f43f5e'; }
+  function slv(){ var a=+document.getElementById('qa').value,b=+document.getElementById('qb').value,c=+document.getElementById('qc').value,D=b*b-4*a*c; document.getElementById('qout').innerText=D>=0?'D = '+D+' | x₁ = '+((-b+Math.sqrt(D))/(2*a)).toFixed(2)+', x₂ = '+((-b-Math.sqrt(D))/(2*a)).toFixed(2):'D = '+D+' (корней нет)'; }
+                                                                                                             
