@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexus AI — App</title>
+  <title>Nexus AI — Student Learning App</title>
   <style>
     :root { --bg:#0b1120; --c:#1e293b; --a:#38bdf8; --t:#f8fafc; --m:#94a3b8; --ok:#22c55e; --g:#fbbf24; --b:#334155; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:sans-serif; }
@@ -29,7 +29,7 @@
     .rm { font-size:0.72rem; font-weight:700; color:var(--a); margin-bottom:2px; }
     .ri.tch .rm { color:var(--g); }
     .lk { background:rgba(56,189,248,0.12); color:var(--t); border:1px solid var(--b); padding:5px 8px; border-radius:7px; font-size:0.76rem; cursor:pointer; height:fit-content; }
-    .row { display:flex; gap:6px; margin-top:8px; }
+    .row { display:flex; gap:6px; margin-bottom:10px; }
     input { flex:1; min-width:50px; background:var(--bg); border:1px solid var(--b); color:var(--t); padding:8px; border-radius:7px; }
     .btn { background:var(--a); color:#0b1120; border:none; padding:8px 14px; border-radius:7px; font-weight:700; cursor:pointer; }
     .qo { display:block; width:100%; text-align:left; background:var(--bg); color:var(--t); border:1px solid var(--b); padding:9px; border-radius:7px; margin-top:6px; cursor:pointer; }
@@ -40,52 +40,52 @@
 <div class="w">
   <header>
     <div class="logo">Nexus AI <span style="font-size:0.75rem;color:var(--m);font-weight:400;">Astana Student App</span></div>
-    <span style="font-size:0.75rem;color:var(--ok);font-weight:700;">● Live</span>
+    <span style="font-size:0.75rem;color:var(--ok);font-weight:700;">● Live EN</span>
   </header>
 
   <div class="stats">
-    <div class="sc"><div class="sn">5–15</div><div class="sl">Посетителей</div></div>
-    <div class="sc"><div class="sn">5</div><div class="sl">Предметов</div></div>
-    <div class="sc"><div class="sn">10</div><div class="sl">Отзывов</div></div>
+    <div class="sc"><div class="sn">5–15</div><div class="sl">Visitors</div></div>
+    <div class="sc"><div class="sn">5</div><div class="sl">Subjects</div></div>
+    <div class="sc"><div class="sn" id="rcnt">10</div><div class="sl">Reviews</div></div>
   </div>
 
   <div class="prog">
-    <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:600;"><span>Готовность платформы</span><span style="color:var(--ok);">69 / 100%</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:600;"><span>Platform Readiness & Mastery</span><span style="color:var(--ok);">69 / 100%</span></div>
     <div class="pb"><div class="pf"></div></div>
   </div>
 
   <div class="nav">
-    <button class="nb on" id="b0" onclick="tab(0)">1. Схемы</button>
-    <button class="nb" id="b1" onclick="tab(1)">2. Решатель</button>
-    <button class="nb" id="b2" onclick="tab(2)">3. Спринт 60с</button>
-    <button class="nb" id="b3" onclick="tab(3)">4. Отзывы (10)</button>
+    <button class="nb on" id="b0" onclick="tab(0)">1. Flows</button>
+    <button class="nb" id="b1" onclick="tab(1)">2. Solver</button>
+    <button class="nb" id="b2" onclick="tab(2)">3. 60s Sprint</button>
+    <button class="nb" id="b3" onclick="tab(3)">4. Reviews (10)</button>
   </div>
 
   <div id="v0">
-    <div class="card"><div class="tag">Математика • Quadratic Functions</div><h4>Квадратичная функция (ax² + bx + c = 0)</h4><p class="st">1) Дискриминант D = b² - 4ac (D>0 — 2 корня, D=0 — 1 корень).<br>2) Вершина параболы: x = -b / (2a). При a>0 ветви вверх, при a<0 вниз.</p></div>
-    <div class="card"><div class="tag">Биология • Cellular Respiration</div><h4>Клеточное дыхание (Синтез АТФ)</h4><p class="st">1) Гликолиз (цитоплазма): 2 АТФ + 2 НАДН без O2.<br>2) Цикл Кребса (матрикс): 2 АТФ + 6 НАДН + 2 ФАДН2.<br>3) ЭТЦ (кристы): O2 → H2O, выход ~34 АТФ!</p></div>
-    <div class="card"><div class="tag">Информатика • Python Logic</div><h4>Циклы for / while и условия</h4><p class="st">1) for — перебор списков и range(n). 2) while — работает пока верно условие.<br>3) break — выход из цикла, continue — переход к следующему шагу.</p></div>
-    <div class="card"><div class="tag">Английский • Conditionals 0–3</div><h4>Условные предложения</h4><p class="st">1st (реальность): If + Present, will + V1.<br>2nd (мечты): If + Past Simple, would + V1.<br>3rd (прошлое): If + Past Perfect, would have + V3.</p></div>
-    <div class="card"><div class="tag">Физика • Newton's Laws</div><h4>Законы Ньютона (F = m · a)</h4><p class="st">1) Инерция: при F=0 скорость постоянна. 2) Ускорение a = F / m.<br>3) Действие и противодействие приложены к РАЗНЫМ телам.</p></div>
+    <div class="card"><div class="tag">Mathematics • Algebra</div><h4>Quadratic Functions (ax² + bx + c = 0)</h4><p class="st">1) Discriminant D = b² - 4ac (D&gt;0: 2 roots, D=0: 1 root, D&lt;0: none).<br>2) Vertex: x = -b / (2a). Opens upward if a&gt;0, downward if a&lt;0.</p></div>
+    <div class="card"><div class="tag">Biology • Cellular Respiration</div><h4>ATP Energy Synthesis (3 Stages)</h4><p class="st">1) Glycolysis (cytoplasm): 2 ATP + 2 NADH without O2.<br>2) Krebs Cycle (matrix): 2 ATP + 6 NADH + 2 FADH2.<br>3) Electron Transport Chain (cristae): O2 → H2O, yields ~34 ATP!</p></div>
+    <div class="card"><div class="tag">Computer Science • Python</div><h4>Loops (for / while) & Conditionals</h4><p class="st">1) for: iterates over sequences & range(n). 2) while: runs until condition is met.<br>3) break exits loop immediately; continue skips to next iteration.</p></div>
+    <div class="card"><div class="tag">English • Grammar</div><h4>Conditionals (0, 1, 2, 3)</h4><p class="st">1st (real future): If + Present, will + V1.<br>2nd (unreal present): If + Past Simple, would + V1.<br>3rd (past regrets): If + Past Perfect, would have + V3.</p></div>
+    <div class="card"><div class="tag">Physics • Classical Mechanics</div><h4>Newton's Laws of Motion (F = m · a)</h4><p class="st">1) Inertia: constant velocity when net force = 0. 2) Acceleration a = F / m.<br>3) Action & reaction forces always act on TWO DIFFERENT objects.</p></div>
   </div>
 
   <div id="v1" class="hide">
     <div class="card">
-      <h4>Пошаговый решатель: ax² + bx + c = 0</h4>
-      <div class="row"><input type="number" id="qa" value="1" /><input type="number" id="qb" value="-5" /><input type="number" id="qc" value="6" /><button class="btn" onclick="slv()">Решить</button></div>
-      <div id="qout" style="margin-top:10px;font-size:0.86rem;color:var(--ok);white-space:pre-line;">D = 1 | Вершина X = 2.5 | Корни: x₁ = 3, x₂ = 2</div>
+      <h4>Quadratic Step-by-Step Solver: ax² + bx + c = 0</h4>
+      <div class="row" style="margin-top:8px;"><input type="number" id="qa" value="1" /><input type="number" id="qb" value="-5" /><input type="number" id="qc" value="6" /><button class="btn" onclick="slv()">Solve</button></div>
+      <div id="qout" style="margin-top:8px;font-size:0.86rem;color:var(--ok);">D = 1 | Vertex X = 2.5 | Roots: x₁ = 3, x₂ = 2</div>
     </div>
     <div class="card">
-      <h4>Физика: 2-й закон Ньютона (a = F / m)</h4>
-      <div class="row"><input type="number" id="pf" value="20" /><input type="number" id="pm" value="4" /><button class="btn" onclick="slvP()">Считать</button></div>
-      <div id="pout" style="margin-top:10px;font-size:0.86rem;color:var(--ok);">Сила F = 20 Н, масса m = 4 кг → Ускорение a = 5.0 м/с²</div>
+      <h4>Physics 2nd Law Calculator (a = F / m)</h4>
+      <div class="row" style="margin-top:8px;"><input type="number" id="pf" value="20" /><input type="number" id="pm" value="4" /><button class="btn" onclick="slvP()">Calc</button></div>
+      <div id="pout" style="margin-top:8px;font-size:0.86rem;color:var(--ok);">Force F = 20 N, Mass m = 4 kg → Acceleration a = 5.00 m/s²</div>
     </div>
   </div>
 
   <div id="v2" class="hide">
     <div class="card">
-      <div style="display:flex;justify-content:space-between;"><strong>Спринт ЕНТ (60 сек)</strong><span id="spt" style="color:var(--a);font-weight:700;">⏱ 60s | Счёт: 0</span></div>
-      <button class="btn" style="width:100%;margin-top:8px;" onclick="goSp()">Начать тест</button>
+      <div style="display:flex;justify-content:space-between;"><strong>60-Second STEM & English Sprint</strong><span id="spt" style="color:var(--a);font-weight:700;">⏱ 60s | Score: 0</span></div>
+      <button class="btn" style="width:100%;margin-top:8px;" onclick="goSp()">Start Challenge</button>
       <div id="spb" class="hide" style="margin-top:10px;">
         <p id="spq" style="font-weight:700;"></p>
         <button class="qo" id="o0" onclick="chk(0)"></button>
@@ -96,20 +96,21 @@
   </div>
 
   <div id="v3" class="hide">
-    <div class="ri tch"><div><div class="rm">★ Учитель информатики • Мукасан</div>«Лёгкий и быстрый интерфейс, помогает ученикам тренировать алгоритмы прямо со смартфона.»</div><button class="lk" onclick="lk(this)">❤️ 9</button></div>
-    <div class="ri tch"><div><div class="rm">★ Учитель биологии • Зауреш</div>«Разбор клеточного дыхания на 3 наглядных шага помогает ученикам понять суть перед СОР.»</div><button class="lk" onclick="lk(this)">❤️ 8</button></div>
-    <div class="ri tch"><div><div class="rm">★ Учитель английского • Айгуль</div>«Чёткие схемы по Conditionals помогают быстрее запомнить правила и не путать времена.»</div><button class="lk" onclick="lk(this)">❤️ 7</button></div>
-    <div class="ri"><div><div class="rm">Одноклассник • Арман</div>«Пошаговый решатель уравнений реально выручил с домашкой по алгебре!»</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
-    <div class="ri"><div><div class="rm">Одноклассник • Мансур</div>«Спринт ЕНТ на 60 секунд затягивает, проверил себя по всем 5 предметам.»</div><button class="lk" onclick="lk(this)">❤️ 6</button></div>
-    <div class="ri"><div><div class="rm">Одноклассник • Алядир</div>«Грузится мгновенно даже при слабом мобильном интернете без лагов.»</div><button class="lk" onclick="lk(this)">❤️ 4</button></div>
-    <div class="ri"><div><div class="rm">Одноклассник • Димаш</div>«Удобно быстро повторить формулы по физике и биологии на перемене.»</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
-    <div class="ri"><div><div class="rm">Одноклассник • Даурен</div>«Объяснения намного понятнее, чем длинные параграфы в учебнике.»</div><button class="lk" onclick="lk(this)">❤️ 4</button></div>
-    <div class="ri"><div><div class="rm">Одноклассник • Омирзах</div>«Классный дизайн как в настоящем приложении, всё нажимается с первого раза.»</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
-    <div class="ri"><div><div class="rm">Одноклассник • Чингиз</div>«Отличный помощник для подготовки к СОР и СОЧ для всего нашего класса!»</div><button class="lk" onclick="lk(this)">❤️ 7</button></div>
+    <div class="row"><input id="rvIn" placeholder="Write a comment or feedback..." /><button class="btn" onclick="addRv()">Post</button></div>
+    <div id="rvL">
+      <div class="ri tch"><div><div class="rm">★ CS Teacher • Mukasan</div>"Fast, lightweight, and genuinely useful for practicing algorithmic logic on any smartphone."</div><button class="lk" onclick="lk(this)">❤️ 9</button></div>
+      <div class="ri tch"><div><div class="rm">★ Biology Teacher • Zauresh</div>"Breaking Cellular Respiration into 3 visual steps helps students grasp concepts before exams."</div><button class="lk" onclick="lk(this)">❤️ 8</button></div>
+      <div class="ri tch"><div><div class="rm">★ English Teacher • Aigul</div>"Clear Conditionals flowcharts help students apply grammar rules accurately in writing."</div><button class="lk" onclick="lk(this)">❤️ 7</button></div>
+      <div class="ri"><div><div class="rm">Classmate • Arman</div>"The step-by-step equation solver really saved me on algebra homework!"</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
+      <div class="ri"><div><div class="rm">Classmate • Mansur</div>"The 60-second sprint is super engaging—tested myself across all 5 subjects before class."</div><button class="lk" onclick="lk(this)">❤️ 6</button></div>
+      <div class="ri"><div><div class="rm">Classmate • Alyadir</div>"Loads instantly even on weak mobile internet with zero lag."</div><button class="lk" onclick="lk(this)">❤️ 4</button></div>
+      <div class="ri"><div><div class="rm">Classmate • Dimash</div>"Great for quickly reviewing physics and biology formulas between lessons."</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
+      <div class="ri"><div><div class="rm">Classmate • Dauren</div>"Much clearer and easier to follow than dense textbook chapters."</div><button class="lk" onclick="lk(this)">❤️ 4</button></div>
+      <div class="ri"><div><div class="rm">Classmate • Omirzakh</div>"Feels like a real mobile app—every tab responds immediately."</div><button class="lk" onclick="lk(this)">❤️ 5</button></div>
+      <div class="ri"><div><div class="rm">Classmate • Chingiz</div>"An awesome study companion for our entire Grade 11 class in Astana!"</div><button class="lk" onclick="lk(this)">❤️ 7</button></div>
+    </div>
   </div>
 </div>
 <script>
   function tab(n){ for(var i=0;i<4;i++){ document.getElementById('v'+i).className=(i===n)?'':'hide'; document.getElementById('b'+i).className=(i===n)?'nb on':'nb'; } }
   function lk(b){ var n=parseInt(b.innerText.replace(/\D/g,''))||1; b.innerText='❤️ '+(n+1); b.style.borderColor='#f43f5e'; }
-  function slv(){ var a=+document.getElementById('qa').value,b=+document.getElementById('qb').value,c=+document.getElementById('qc').value,D=b*b-4*a*c; document.getElementById('qout').innerText=D>=0?'D = '+D+' | x₁ = '+((-b+Math.sqrt(D))/(2*a)).toFixed(2)+', x₂ = '+((-b-Math.sqrt(D))/(2*a)).toFixed(2):'D = '+D+' (корней нет)'; }
-                                                                                                             
