@@ -1,125 +1,110 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-   <meta charset="UTF-8" />
-   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>Nexus AI v1.3</title>
-   <style>
-     :root { --bg:#0b1120; --card:#1e293b; --accent:#38bdf8; --text:#f8fafc; --muted:#94a3b8; --ok:#22c55e; --gold:#fbbf24; --b:#334155; }
-     * { box-sizing:border-box; margin:0; padding:0; font-family:sans-serif; }
-     html { scroll-behavior:smooth; }
-     body { background:var(--bg); color:var(--text); line-height:1.5; padding:16px; }
-     .wrap { max-width:860px; margin:0 auto; }
-     header { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1px solid var(--b); margin-bottom:16px; }
-     .logo { font-size:1.45rem; font-weight:800; color:var(--accent); }
-     .logo span { color:var(--muted); font-weight:400; font-size:0.82rem; display:block; }
-     .btn { background:var(--card); color:var(--text); border:1px solid var(--accent); padding:8px 13px; border-radius:8px; font-weight:700; cursor:pointer; }
-     .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
-     .sc { background:var(--card); border:1px solid var(--b); border-radius:10px; padding:10px; text-align:center; }
-     .sn { font-size:1.3rem; font-weight:800; color:var(--accent); }
-     .sl { font-size:0.74rem; color:var(--muted); }
-     .prog { background:var(--card); border:1px solid var(--b); border-radius:10px; padding:10px 12px; margin-bottom:16px; }
-     .pt { display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600; margin-bottom:5px; }
-     .pb { height:8px; background:var(--bg); border-radius:6px; overflow:hidden; }
-     .pf { height:100%; width:69%; background:var(--ok); transition:0.3s; }
-     .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; margin-bottom:18px; }
-     .tc { background:var(--card); border:1px solid var(--b); padding:12px; border-radius:11px; cursor:pointer; }
-     .tc.on { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
-     .tag { font-size:0.7rem; text-transform:uppercase; color:var(--accent); font-weight:700; }
-     .panel { background:var(--card); border:1px solid var(--b); border-radius:12px; padding:16px; margin-bottom:18px; }
-     .tabs { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
-     .tab { background:rgba(11,17,32,0.6); color:var(--muted); border:1px solid var(--b); padding:8px 11px; border-radius:8px; font-weight:600; font-size:0.84rem; cursor:pointer; }
-     .tab.on { background:var(--accent); color:#0b1120; border-color:var(--accent); }
-     .step { display:flex; gap:10px; margin-bottom:10px; padding:12px; background:rgba(11,17,32,0.7); border-radius:9px; border-left:3px solid var(--accent); }
-     .num { background:var(--accent); color:#0b1120; font-weight:800; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.8rem; }
-     .fc { background:rgba(11,17,32,0.85); border:1px solid var(--b); border-radius:10px; padding:24px 14px; text-align:center; cursor:pointer; }
-     .ans { color:var(--ok); margin-top:10px; font-weight:600; display:none; }
-     .fc.open .ans { display:block; }
-     .qo { display:block; width:100%; text-align:left; background:rgba(11,17,32,0.7); color:var(--text); border:1px solid var(--b); padding:11px; border-radius:8px; margin-top:8px; cursor:pointer; }
-     .qo.ok { border-color:var(--ok); background:rgba(34,197,94,0.2); }
-     .qo.no { border-color:#ef4444; background:rgba(239,68,68,0.2); }
-     .ai-r { margin-top:12px; padding:12px; background:rgba(11,17,32,0.85); border-radius:9px; border-left:3px solid var(--ok); font-size:0.9rem; white-space:pre-line; }
-     .rev { background:var(--card); border:1px solid var(--b); border-radius:12px; padding:16px; }
-     .ri { background:rgba(11,17,32,0.7); border:1px solid var(--b); border-radius:9px; padding:11px; margin-top:9px; font-size:0.86rem; }
-     .ri.t { border-left:3px solid var(--gold); }
-     .rm { color:var(--accent); font-size:0.75rem; font-weight:700; margin-bottom:2px; }
-     .ri.t .rm { color:var(--gold); }
-     .row { display:flex; gap:7px; margin-top:9px; }
-     input { flex:1; background:var(--bg); border:1px solid var(--b); color:var(--text); padding:9px; border-radius:8px; }
-     .hide { display:none; }
-   </style>
-</head>
-<body>
-   <div class="wrap">
-     <header>
-       <div class="logo">Nexus AI <span id="sLogo">v1.3 • Student-Built STEM & Language Companion</span></div>
-       <button class="btn" onclick="togLang()">RU / EN</button>
-     </header>
-     <div class="stats">
-       <div class="sc"><div class="sn">5–15</div><div class="sl" id="sl1">Early Visitors</div></div>
-       <div class="sc"><div class="sn">5</div><div class="sl" id="sl2">Core Subjects</div></div>
-       <div class="sc"><div class="sn">15</div><div class="sl" id="sl3">Recall Cards</div></div>
-     </div>
-     <div class="prog">
-       <div class="pt"><span id="pLbl">Platform Readiness & Mastery</span><span id="pVal" style="color:var(--ok);">69 / 100%</span></div>
-       <div class="pb"><div class="pf" id="pFill"></div></div>
-     </div>
-     <div class="grid">
-       <div class="tc on" id="c0" onclick="goSubj(0)"><div class="tag" id="tg0">Mathematics</div><h4 id="tt0">Quadratic Functions</h4></div>
-       <div class="tc" id="c1" onclick="goSubj(1)"><div class="tag" id="tg1">Biology</div><h4 id="tt1">Cellular Respiration</h4></div>
-       <div class="tc" id="c2" onclick="goSubj(2)"><div class="tag" id="tg2">Computer Science</div><h4 id="tt2">Python Loops & Logic</h4></div>
-       <div class="tc" id="c3" onclick="goSubj(3)"><div class="tag" id="tg3">English</div><h4 id="tt3">Conditionals (0–3)</h4></div>
-       <div class="tc" id="c4" onclick="goSubj(4)"><div class="tag" id="tg4">Physics</div><h4 id="tt4">Newton's Laws</h4></div>
-     </div>
-     <div class="panel" id="box">
-       <div class="tabs">
-         <button class="tab on" id="tb0" onclick="goTab(0)">1. Flowchart</button>
-         <button class="tab" id="tb1" onclick="goTab(1)">2. Cards (3)</button>
-         <button class="tab" id="tb2" onclick="goTab(2)">3. Quiz</button>
-         <button class="tab" id="tb3" onclick="goTab(3)">4. AI Tutor</button>
-       </div>
-       <div id="p0">
-         <div class="step"><div class="num">1</div><div><strong id="s1t"></strong><p id="s1d" style="color:var(--muted);font-size:0.88rem;"></p></div></div>
-         <div class="step"><div class="num">2</div><div><strong id="s2t"></strong><p id="s2d" style="color:var(--muted);font-size:0.88rem;"></p></div></div>
-         <div class="step"><div class="num">3</div><div><strong id="s3t"></strong><p id="s3d" style="color:var(--muted);font-size:0.88rem;"></p></div></div>
-       </div>
-       <div id="p1" class="hide">
-         <div class="fc" id="fcB" onclick="this.classList.toggle('open')">
-           <h4 id="fcQ"></h4><p class="ans" id="fcA"></p>
-           <small id="fcH" style="color:var(--accent);display:block;margin-top:8px;">Tap to flip</small>
-         </div>
-         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
-           <span id="fcN" style="font-size:0.82rem;color:var(--muted);">1 / 3</span>
-           <button class="btn" id="nxB" onclick="nxtCard()">Next →</button>
-         </div>
-       </div>
-       <div id="p2" class="hide">
-         <h4 id="qzQ" style="margin-bottom:8px;"></h4>
-         <button class="qo" id="o0" onclick="chkQ(0)"></button>
-         <button class="qo" id="o1" onclick="chkQ(1)"></button>
-         <button class="qo" id="o2" onclick="chkQ(2)"></button>
-       </div>
-       <div id="p3" class="hide">
-         <button class="btn" style="font-size:0.8rem;margin:0 5px 6px 0;" id="ai0" onclick="runAi(0)">💡 Simple</button>
-         <button class="btn" style="font-size:0.8rem;margin:0 5px 6px 0;" id="ai1" onclick="runAi(1)">📅 3-Day Plan</button>
-         <button class="btn" style="font-size:0.8rem;margin:0 5px 6px 0;" id="ai2" onclick="runAi(2)">⚠️ Exam Trap</button>
-         <div class="row"><input id="uIn" placeholder="Ask AI..." /><button class="btn" onclick="askAi()">Ask</button></div>
-         <div class="ai-r" id="aiOut"></div>
-       </div>
-     </div>
-     <div class="rev">
-       <h4 id="rvT">Teacher & Peer Reviews (5–15 Visitors)</h4>
-       <div class="row"><input id="rvIn" placeholder="Add review..." /><button class="btn" onclick="addRv()">Post</button></div>
-       <div id="rvL">
-         <div class="ri t"><div class="rm" id="m1">★ Teacher Review • Mukasan (CS & STEM)</div><div id="x1">"Fast, lightweight, and genuinely useful for practicing algorithmic thinking on any phone."</div></div>
-         <div class="ri t"><div class="rm" id="m2">★ Teacher Review • Zauresh (Biology)</div><div id="x2">"Breaking Cellular Respiration into 3 clear visual steps helps students grasp concepts before exams."</div></div>
-         <div class="ri"><div class="rm" id="m3">Grade 11 Classmate • Dauren</div><div id="x3">"Step-by-step math and physics breakdowns saved me right before our assessment."</div></div>
-         <div class="ri"><div class="rm" id="m4">Grade 11 Classmate • Dimash</div><div id="x4">"Loads instantly even on weak mobile data. Recall cards are super helpful between classes."</div></div>
-         <div class="ri"><div class="rm" id="m5">Grade 11 Classmate • Omirzakh Dauren</div><div id="x5">"Switching between RU and EN makes tricky grammar and science terms way easier."</div></div>
-       </div>
-     </div>
+
+// ==================================
+// 9. TEACHER & PEER REVIEWS
+// ==================================
+
+const defaultReviews = [
+ {
+  name: "Мукасан Шарипбек",
+  role: "Computer Science Teacher",
+  subject: "Informatics",
+  text: "NEXUS AI provides students with an engaging way to explore programming and develop computational thinking. Its interactive quizzes and structured learning materials can make computer science more accessible.",
+  likes: 0
+ },
+ {
+  name: "Зауреш Кожанова",
+  role: "English Language Teacher",
+  subject: "English",
+  text: "An interesting educational platform that encourages independent learning. The AI Tutor and interactive exercises can help students strengthen their English skills and build confidence.",
+  likes: 0
+ },
+ {
+  name: "Сапарай Кенжебайқызы",
+  role: "Biology Teacher",
+  subject: "Biology",
+  text: "NEXUS AI offers a useful approach to understanding complex biological concepts. Visual learning materials, recall cards and assessments can support students in developing a deeper understanding of biology.",
+  likes: 0
+ }
+];
+
+let reviews = getStored("nexusReviews", defaultReviews);
+let liked = getStored("nexusLiked", {});
+
+function renderReviews() {
+ const box = document.getElementById("reviews");
+
+ box.innerHTML = reviews.map((r, i) => `
+  <div class="review">
+   <div style="display:flex;align-items:center;gap:12px">
+    <div style="
+     width:45px;height:45px;border-radius:50%;
+     background:#16466a;color:#42c5ff;
+     display:grid;place-items:center;
+     font-weight:bold;font-size:18px">
+     ${escapeHTML(r.name.charAt(0))}
+    </div>
+
+    <div>
+     <h4 style="margin:0;color:#42c5ff">
+      ${escapeHTML(r.name)}
+     </h4>
+     <small style="color:#94a3b8">
+      ${escapeHTML(r.role)}
+     </small>
+    </div>
    </div>
-   <script>
-     var cur = 0, ru = false, ci = 0, okMap = {0:0,1:0,2:0,3:0,4:0};
-     var DB = [
-      
+
+   <div style="margin-top:14px">
+    <span style="
+     background:#183b55;color:#42c5ff;
+     padding:5px 10px;border-radius:8px;font-size:12px">
+     ${escapeHTML(r.subject)}
+    </span>
+   </div>
+
+   <p style="line-height:1.7;margin-top:15px">
+    "${escapeHTML(r.text)}"
+   </p>
+
+   <button class="like" onclick="toggleLike(${i})">
+    ${liked[i] ? "❤️" : "♡"} ${r.likes} Likes
+   </button>
+  </div>
+ `).join("");
+}
+
+function toggleLike(index) {
+ if (liked[index]) {
+  reviews[index].likes = Math.max(0, reviews[index].likes - 1);
+  delete liked[index];
+ } else {
+  reviews[index].likes++;
+  liked[index] = true;
+ }
+
+ save("nexusReviews", reviews);
+ save("nexusLiked", liked);
+ renderReviews();
+}
+
+function addReview() {
+ const input = document.getElementById("reviewInput");
+ const text = input.value.trim();
+
+ if (!text) {
+  alert("Please write a review first.");
+  return;
+ }
+
+ reviews.push({
+  name: "Student",
+  role: "Student Reviewer",
+  subject: current,
+  text: text,
+  likes: 0
+ });
+
+ save("nexusReviews", reviews);
+ input.value = "";
+ renderReviews();
+}
